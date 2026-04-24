@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAM — Diagnóstico Integral de Viabilidad Inmobiliaria</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="watermark">Confidencial — LAM Ecosistemas Inmobiliarios</div>
+
+<div class="app">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABDkAAAQ5CAYAAADIjtQUAAAACXBIWXMAAAsSAAALEgHS3X78AAAgAElEQVR4nOzdvW4d59ku4CeDlANQ3idAxfsApMDpyQBObX2F0opp7DJM5XRe7uIqTBk3odq4iFzHQOh+G5EPIP6kI7AETD3exbtWSEmUuEjOrHfmmesCCEeOTN4kZ83Muuf9+dlPP/0UAAAAAHPX1A4AAAAAMAQlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlByAAAAACkoOQAAAIAUlBwAAABACkoOAAAAIAUlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlByAAAAACkoOQAAAIAUlBwAAABACkoOAAAAIAUlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlByAAAAACkoOQAAAIAUlBwAAABACkoOAAAAIAUlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlByAAAAACkoOQAAAIAUlBwAAABACkoOAAAAIAUlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlByAAAAACkoOQAAAIAUlBwAAABACkoOAAAAIAUlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlByAAAAACkoOQAAAIAUlBwAAABACkoOAAAAIAUlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlByAAAAACkoOQAAAIAUlBwAAABACkoOAAAAIAUlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlByAAAAACkoOQAAAIAUlBwAAABACkoOAAAAIAUlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlByAAAAACkoOQAAAIAUlBwAAABACkoOAAAAIAUlBwAAAJCCkgMAAABIQckBAAAApKDkAAAAAFJQcgAAAAApKDkAAACAFJQcAAAAQApKDgAAACAFJQcAAACQgpIDAAAASEHJAQAAAKSg5AAAAABSUHIAAAAAKSg5AAAAgBSUHAAAAEAKSg4AAAAgBSUHAAAAkIKSAwAAAEhByQEAAACkoOQAAAAAUlBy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RA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIrOLibAAAB6lJREFUIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQASRAwAAAIggcgAAAAARRA4AAAAggsgBAAAARBA5AAAAgAgiBwAAABBB5AAAAAAiiBwAAABABJEDAAAAiCByAAAAABFEDgAAACCCyAEAAABEEDkAAACACCIHAAAAEEHkAAAAACKIHAAAAEAEkQMAAACIIHIAAAAAEUQOAAAAIILIAQAAAEQQOQAAAIAIIgcAAAAQQeQAAAAAIogcAAAAQIT/B8oBfvzY0hGJAAAAAElFTkSuQmCC" alt="LAM Ecosistemas Inmobiliarios" class="sidebar-logo">
+<div class="sidebar-divider"></div>
+
+<div class="sidebar-project">
+<div class="sidebar-project-label">Diagnóstico de viabilidad</div>
+<div class="sidebar-project-name">Puente Largo</div>
+<div class="sidebar-project-client">Cliente: Agustin Castiblanco · Abril 2026</div>
+</div>
+
+<nav class="nav-section">
+<div class="nav-item active" data-panel="panel-1">
+<span class="nav-num">01</span>
+<div class="nav-text">
+<span class="nav-title">Identificación de predios</span>
+<span class="nav-sub">Fichas catastrales y localización</span>
+</div>
+</div>
+<div class="nav-item" data-panel="panel-2">
+<span class="nav-num">02</span>
+<div class="nav-text">
+<span class="nav-title">Norma urbana</span>
+<span class="nav-sub">Tratamiento, usos, aprovechamientos</span>
+</div>
+</div>
+<div class="nav-item" data-panel="panel-3">
+<span class="nav-num">03</span>
+<div class="nav-text">
+<span class="nav-title">Estudio de mercado</span>
+<span class="nav-sub">Demanda, competencia, segmento</span>
+</div>
+</div>
+<div class="nav-item" data-panel="panel-4">
+<span class="nav-num">04</span>
+<div class="nav-text">
+<span class="nav-title">Cabida arquitectónica</span>
+<span class="nav-sub">Volumetría, áreas, ocupación</span>
+</div>
+</div>
+<div class="nav-item" data-panel="panel-5">
+<span class="nav-num">05</span>
+<div class="nav-text">
+<span class="nav-title">Prefactibilidad financiera</span>
+<span class="nav-sub">Costos, ingresos, utilidad</span>
+</div>
+</div>
+<div class="nav-item" data-panel="panel-6">
+<span class="nav-num">06</span>
+<div class="nav-text">
+<span class="nav-title">Conclusiones</span>
+<span class="nav-sub">Recomendaciones estratégicas</span>
+</div>
+</div>
+</nav>
+
+<div class="sidebar-footer">
+<p>LAM Ecosistemas Inmobiliarios<br>Consultoría en estructuración y viabilidad<br>www.lamecosistemas.com</p>
+</div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+<div class="topbar">
+
+<div class="topbar-left">
+<h1 id="topbar-title">Identificación de predios</h1>
+<p id="topbar-sub">Documento confidencial preparado por LAM Ecosistemas Inmobiliarios</p>
+</div>
+<div class="topbar-actions">
+<button class="btn btn-outline" onclick="generatePDF()" id="btn-pdf"><i class="fas fa-file-pdf"></i> Descargar PDF</button>
+</div>
+</div>
+
+<!-- ===================== MÓDULO 1: IDENTIFICACIÓN DE PREDIOS ===================== -->
+<div class="panel active" id="panel-1">
+
+<!-- MAPA -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-map-marked-alt"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">1.1 — Localización y delimitación del predio</div>
+<div class="section-header-sub">Barrio Puente Largo · UPL 26 Niza · Suba</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<div class="map-container">
+<img src="images/localización.png" alt="Localización y delimitación del predio" class="map-static-image">
+</div>
+</div>
+</div>
+
+<!-- FICHAS DE PREDIOS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-building"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">1.2 — Ficha catastral del predio</div>
+<div class="section-header-sub">CHIP, dirección, cédula catastral, matrícula, código de lote y áreas</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<div class="predios-grid">
+<!-- PREDIO 1 -->
+<div class="predio-card fade-in fade-in-d1">
+<div class="predio-num">01</div>
+<div class="predio-name">Casa esquinera</div>
+<div class="predio-detail">
+<span class="predio-detail-label">CHIP</span>
+<span class="predio-detail-value">AAA0125SOLW</span>
+</div>
+<div class="predio-detail">
+<span class="predio-detail-label">Dirección</span>
+<span class="predio-detail-value">TV 56 104A 21</span>
+</div>
+<div class="predio-detail">
+<span class="predio-detail-label">Cédula catastral</span>
+<span class="predio-detail-value">SB 105 41 5</span>
+</div>
+<div class="predio-detail">
+<span class="predio-detail-label">Matrícula inmobiliaria</span>
+<span class="predio-detail-value">50N-264482</span>
+</div>
+<div class="predio-detail">
+<span class="predio-detail-label">Código lote</span>
+<span class="predio-detail-value">0091242101</span>
+</div>
+<div class="predio-detail">
+<span class="predio-detail-label">Uso registrado</span>
+<span class="predio-detail-value">Habitacional ≤ 3 pisos NPH</span>
+</div>
+<div class="predio-detail">
+<span class="predio-detail-label">Estrato</span>
+<span class="predio-detail-value">5</span>
+</div>
+<div class="predio-detail">
+<span class="predio-detail-label">Área construida</span>
+<span class="predio-detail-value">277,2 m²</span>
+</div>
+<div class="predio-area">
+<span class="predio-area-num">330</span>
+<span class="predio-area-unit">m² terreno</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- DESCRIPCIÓN DE PREDIOS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-file-alt"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">1.3 — Descripción detallada del predio</div>
+<div class="section-header-sub">Linderos, normativa aplicable, estrato, uso UAECD y avalúo</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<div class="desc-panel" style="margin-top:0">
+<p><strong>Predio 01 — Casa esquinera:</strong> El inmueble se encuentra localizado en la <strong>Unidad de Planeamiento Local número 26 — Niza</strong> de acuerdo con el mapa CG-2.2 aprobado por el Decreto 555 de 2021. Conforme a la certificación catastral emitida el <strong>19 de enero de 2026</strong> por la Secretaría Distrital de Planeación, el inmueble tiene asignado el <strong>estrato 5</strong>, con un uso registrado residencial Habitacional menor o igual a 3 pisos NPH (no propiedad horizontal), cuenta con un área de <strong>330 m² de terreno</strong> y un área construida de <strong>277,2 m²</strong>. Es de precisar que estas áreas son las registradas por la UAECD conforme los censos y/o actualizaciones catastrales realizadas a la fecha, por lo que pueden diferir de los títulos antecedentes (escrituras públicas de dominio).</p>
+<p style="margin-top:10px">Asimismo, el <strong>avalúo comercial por m² de terreno</strong> consignado para el año 2025 en el aplicativo de mapas Bogotá, como una mediana, corresponde a <strong>$3.300.000 COP / m²</strong>.</p>
+<p style="margin-top:10px"><strong>Linderos y colindancias</strong> (según CTyL vigente): al <strong>norte</strong>, en 24,09 m con el lote 11 de la misma manzana; al <strong>sur</strong>, en 24,00 m con zona verde de la urbanización Puente Largo; al <strong>oriente</strong>, en 14,50 m con la carrera 41; al <strong>occidente</strong>, en 13,00 m con zona verde de la urbanización Puente Largo.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===================== MÓDULO 2: NORMA URBANA ===================== -->
+<div class="panel" id="panel-2">
+
+<!-- 2.1 TRATAMIENTO Y ÁREA DE ACTIVIDAD -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-city"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">2.1 — Tratamiento y área de actividad</div>
+<div class="section-header-sub">Clasificación urbanística según el POT y mapas de referencia</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+<div class="info-row" style="gap:10px">
+<span style="color:var(--lam-mid);font-size:14px"><i class="fas fa-check-circle"></i></span>
+<span class="info-row-label" style="flex:1">Entornos de protección patrimonial</span>
+<span class="info-row-value"><span class="tag tag-green">No se encuentra</span></span>
+</div>
+<div class="info-row" style="gap:10px">
+<span style="color:var(--lam-mid);font-size:14px"><i class="fas fa-check-circle"></i></span>
+<span class="info-row-label" style="flex:1">Actuaciones estratégicas</span>
+<span class="info-row-value"><span class="tag tag-green">No se encuentra</span></span>
+</div>
+<div class="info-row" style="gap:10px">
+<span style="color:var(--lam-mid);font-size:14px"><i class="fas fa-check-circle"></i></span>
+<span class="info-row-label" style="flex:1">Unidad de planeamiento local</span>
+<span class="info-row-value"><span class="tag tag-accent">UPL 26 — Niza</span></span>
+</div>
+<div class="info-row" style="gap:10px">
+<span style="color:var(--lam-mid);font-size:14px"><i class="fas fa-check-circle"></i></span>
+<span class="info-row-label" style="flex:1">Plan parcial predeterminado</span>
+<span class="info-row-value"><span class="tag tag-green">No se encuentra</span></span>
+</div>
+<div class="info-row" style="gap:10px">
+<span style="color:var(--lam-mid);font-size:14px"><i class="fas fa-check-circle"></i></span>
+<span class="info-row-label" style="flex:1">Afectaciones viales o de servicios</span>
+<span class="info-row-value"><span class="tag tag-green">No se encuentra</span></span>
+</div>
+<div class="info-row" style="gap:10px">
+<span style="color:var(--lam-mid);font-size:14px"><i class="fas fa-check-circle"></i></span>
+<span class="info-row-label" style="flex:1">Amenaza o riesgo (remoción / inundación)</span>
+<span class="info-row-value"><span class="tag tag-green">No se encuentra</span></span>
+</div>
+</div>
+
+<div class="two-col">
+<div>
+<div class="submod-header">Tratamiento urbanístico</div>
+<p class="submod-intro">De acuerdo con el mapa <strong>CU-5.1 Tratamientos urbanísticos</strong>, el inmueble hace parte del tratamiento de <strong>Consolidación</strong>; que orienta y regula las actuaciones urbanísticas en zonas ya urbanizadas, buscando mantener y equilibrar las condiciones de trazado y edificabilidad con la intensidad del uso del suelo y las infraestructuras de espacio público y equipamientos existentes o planeados. Se centra en dos pilares fundamentales: la <strong>cualificación de la ciudad construida</strong> y la <strong>generación o recuperación de espacios públicos vitales</strong> mediante cargas urbanísticas.</p>
+<div class="map-container map-container--sm">
+<img src="images/tratamiento.png" alt="Mapa de tratamiento urbanístico" class="map-static-image">
+</div>
+</div>
+<div>
+<div class="submod-header">Área de actividad</div>
+<p class="submod-intro">De acuerdo con el mapa <strong>CU-5.2 — Áreas de actividad y usos del suelo</strong>, el predio hace parte del <strong>AAP (Área de Actividad de Proximidad)</strong>; que corresponde a zonas de uso principalmente residencial, orientadas a conformar tejidos socioeconómicos locales que faciliten el acceso de su población a servicios y cuidado inmediato, preservando la calidad residencial del territorio. Específicamente se encuentra en <strong>zona generadora de soportes urbanos</strong>, que busca aportar al equilibrio territorial a través de estos.</p>
+<div class="map-container map-container--sm">
+<img src="images/areadeactividad.png" alt="Mapa de área de actividad" class="map-static-image">
+</div>
+</div>
+</div>
+
+<div class="note-callout">
+<strong>Otras observaciones del predio:</strong> Se identifica <strong>arbolado público</strong> cuya copa, por su tamaño, se proyecta e invade el predio. Esta condición deberá tenerse en cuenta en la implantación volumétrica y en los trámites ante la autoridad ambiental competente.
+</div>
+
+<div class="norm-box">
+<div class="norm-box-title">Oportunidad normativa</div>
+<div class="norm-box-text">La combinación de <strong>tratamiento de Consolidación</strong> con <strong>AAP generadora de soportes urbanos</strong> permite <strong>duplicar la altura hasta un máximo de 12 pisos</strong> si se logra el englobe de una manzana. Asimismo, en caso de cumplir con las normas de ecourbanismo (<strong>Decretos Distritales 582 de 2023 y 676 de 2025</strong>), se puede acceder a incentivos como el aumento porcentual de parqueaderos sin pago compensatorio.</div>
+</div>
+</div>
+</div>
+
+<!-- 2.2 USOS PERMITIDOS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-th-list"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">2.2 — Usos permitidos</div>
+<div class="section-header-sub">Principales, complementarios y condiciones por área de actividad</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<p class="submod-intro">Los usos permitidos para los inmuebles en referencia se establecen de acuerdo con el <strong>área construida y sus condiciones de localización e implantación</strong>. De la misma manera, están sujetos a las acciones de mitigación por los impactos urbanísticos y ambientales a los que haya lugar.</p>
+
+<table class="data-table">
+<thead>
+<tr><th>Tipo de uso</th><th>Clasificación</th><th>Condiciones</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="highlight-cell">Residencial</td>
+<td>Unifamiliar, bifamiliar, multifamiliar, colectiva, habitacional con servicios</td>
+<td><span class="tag tag-green">Uso principal</span></td>
+</tr>
+<tr>
+<td class="highlight-cell">Comercio y servicios</td>
+<td>Básicos, oficinas, hospedaje, servicios al automóvil, especiales, logísticos</td>
+<td><span class="tag tag-gray">Complementario</span></td>
+</tr>
+<tr>
+<td class="highlight-cell">Industrial</td>
+<td>Producción artesanal, industria transformadora (liviana y mediana)</td>
+<td><span class="tag tag-gray">Complementario</span></td>
+</tr>
+<tr>
+<td class="highlight-cell">Industrial</td>
+<td>Industria pesada</td>
+<td><span class="tag" style="background:rgba(180,60,60,0.15);color:#7a1f1f">Prohibido</span></td>
+</tr>
+<tr>
+<td class="highlight-cell">Dotacional</td>
+<td>Equipamientos dotacionales de localización de uso libre en todas las áreas de actividad, con algunas condiciones de mitigación asociadas a la escala</td>
+<td><span class="tag tag-green">Permitido</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="note-callout">
+<strong>Fachada activa:</strong> En desarrollos de usos residenciales se deberán localizar usos diferentes al residencial en el piso de acceso frente a la calle, respetando las características establecidas por el POT.
+</div>
+
+<div class="note-callout">
+<strong>Mitigaciones aplicables:</strong> Para acceder a cada uso se deben cumplir las condiciones del artículo 243 "Usos del suelo permitidos por área de actividad". Las principales mitigaciones incluyen: <strong>MU2</strong> (adecuación de andenes), <strong>MU3</strong> (operación completa al interior), <strong>MA1</strong> (control de ruido) y <strong>MA8</strong> (áreas de amortiguamiento si colinda con EEP).
+</div>
+</div>
+</div>
+
+<!-- 2.3 APROVECHAMIENTOS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-layer-group"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">2.3 — Aprovechamientos</div>
+<div class="section-header-sub">Índice de construcción, altura y condiciones en Consolidación</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<p class="submod-intro">De acuerdo con el <strong>Decreto 555 de 2021</strong>, las reglas para la aplicación del índice de construcción en el <strong>tratamiento de Consolidación</strong> establecen las siguientes condiciones para el inmueble objeto del presente concepto:</p>
+
+<div class="info-row--dark">
+<span class="info-row-label">IC base (sin obligaciones urbanísticas)</span>
+<span class="info-row-value">1,30</span>
+</div>
+<div class="info-row--dark">
+<span class="info-row-label">IC máximo</span>
+<span class="info-row-value">Sin restricción</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Altura máxima (pisos)</span>
+<span class="info-row-value">5 pisos</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Piso adicional múltiple</span>
+<span class="info-row-value">Sí aplica</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Índice de ocupación</span>
+<span class="info-row-value">Sin restricción</span>
+</div>
+
+<div class="note-callout" style="margin-top:16px">
+<strong>Nota importante:</strong> No existen límites en los índices de ocupación o densidades. El resultado del I.C. será la correcta aplicación de las <strong>normas urbanísticas de alturas, antejardines, aislamientos y retrocesos</strong>. Para acceder a la edificabilidad adicional por encima del IC base, se debe cumplir con las cargas urbanísticas correspondientes.
+</div>
+</div>
+</div>
+
+<!-- 2.4 OBLIGACIONES URBANÍSTICAS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-balance-scale"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">2.4 — Obligaciones urbanísticas</div>
+<div class="section-header-sub">VIS/VIP, cesión de suelo, servicios públicos y equipamiento</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<p class="submod-intro">De acuerdo con el <strong>POT (Decreto 555 de 2021)</strong>, los proyectos deben cumplir con obligaciones de cesión de suelo para espacio público, destinación de vivienda social y pago de servicios. Las obligaciones se calculan en función del <strong>ICe propuesto</strong> para el proyecto.</p>
+
+<div class="info-row--dark" style="margin-bottom:16px">
+<span class="info-row-label">ICe propuesto para el proyecto</span>
+<span class="info-row-value">3,7</span>
+</div>
+
+<div class="submod-header" style="font-size:16px">Obligación VIS / VIP — Consolidación</div>
+<p class="submod-intro" style="margin-bottom:8px">Porcentajes de obligación VIS/VIP en tratamiento de Consolidación <strong>vigentes hasta el 31 de diciembre de 2027</strong>. Rango resaltado corresponde al <strong>ICe propuesto para el proyecto (3,7)</strong>.</p>
+<table class="data-table">
+<thead>
+<tr><th>IC efectivo (ICe)</th><th style="text-align:center">VIP</th><th style="text-align:center">VIS</th></tr>
+</thead>
+<tbody>
+<tr><td>ICe ≤ 2</td><td style="text-align:center">0%</td><td style="text-align:center">0%</td></tr>
+<tr><td>2 &lt; ICe ≤ 3</td><td style="text-align:center">0%</td><td style="text-align:center">0%</td></tr>
+<tr class="accent-cell"><td class="accent-cell"><strong>3 &lt; ICe ≤ 4</strong></td><td class="accent-cell" style="text-align:center"><strong>2,5%</strong></td><td class="accent-cell" style="text-align:center"><strong>6%</strong></td></tr>
+<tr><td>ICe &gt; 4</td><td style="text-align:center">3%</td><td style="text-align:center">8%</td></tr>
+</tbody>
+</table>
+
+<div class="note-callout">
+<strong>Obligación aplicable al proyecto:</strong> La obligación corresponde a <strong>m² de construcción efectivos</strong> en el uso destinados a VIS o VIP. En el tratamiento de Consolidación se puede <strong>elegir una entre las dos opciones de cumplimiento</strong> (VIS o VIP).
+</div>
+
+<div class="note-callout">
+<strong>Formas de cumplimiento VIS/VIP:</strong> Se puede <strong>construir en sitio</strong>, <strong>trasladarse a zonas deficitarias</strong> de acuerdo con las condiciones del Distrito, o hacer el <strong>pago</strong> ante la Empresa de Renovación y Desarrollo Urbano de Bogotá.
+</div>
+
+<div class="submod-header" style="font-size:16px;margin-top:24px">Cesión de suelo para espacio público</div>
+<p class="submod-intro" style="margin-bottom:8px">Porcentajes de cesión de suelo para espacio público en tratamiento de Consolidación. Rango resaltado corresponde al <strong>ICe propuesto para el proyecto (3,7)</strong>.</p>
+<table class="data-table">
+<thead>
+<tr><th>IC</th><th style="text-align:center">Cesión de suelo (Fs)</th><th style="text-align:center">Obligatorio en sitio (FCep)</th><th style="text-align:center">A compensar en dinero (Fd)</th></tr>
+</thead>
+<tbody>
+<tr><td>ICe ≤ 1,3</td><td style="text-align:center">0%</td><td style="text-align:center">0%</td><td style="text-align:center">0%</td></tr>
+<tr><td>1,3 &lt; ICe ≤ 2</td><td style="text-align:center">0%</td><td style="text-align:center">0%</td><td style="text-align:center">0%</td></tr>
+<tr><td>2 &lt; ICe ≤ 3</td><td style="text-align:center">5%</td><td style="text-align:center">5%</td><td style="text-align:center">0%</td></tr>
+<tr class="accent-cell"><td class="accent-cell"><strong>3 &lt; ICe ≤ 4</strong></td><td class="accent-cell" style="text-align:center"><strong>10%</strong></td><td class="accent-cell" style="text-align:center"><strong>10%</strong></td><td class="accent-cell" style="text-align:center"><strong>0%</strong></td></tr>
+<tr><td>ICe &gt; 4</td><td style="text-align:center">15%</td><td style="text-align:center">10%</td><td style="text-align:center">5%</td></tr>
+</tbody>
+</table>
+<div class="note-callout" style="margin-top:10px">
+<strong>Nota adicional:</strong> Si la cesión mínima en sitio resulta menor a <strong>400 m²</strong>, se debe hacer el pago compensatorio.
+</div>
+
+<div class="submod-header" style="font-size:16px;margin-top:24px">Otras obligaciones</div>
+<div class="info-row">
+<span class="info-row-label">Redes de servicios públicos</span>
+<span class="info-row-value" style="text-align:right;max-width:60%;font-size:12px">Se calcula de acuerdo con la obligación de espacio público.<br><strong>Pago en dinero = Obligación de cesión de suelo × Valor de referencia del suelo</strong></span>
+</div>
+</div>
+</div>
+
+<!-- 2.5 ESTACIONAMIENTOS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-parking"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">2.5 — Estacionamientos</div>
+<div class="section-header-sub">Exigencia, máximos opcionales y pago compensatorio</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<p class="submod-intro">De acuerdo con el <strong>artículo 389</strong> del Decreto 555 de 2021, para el <strong>Área de Actividad de Proximidad — generadora de soportes urbanos</strong> se establecen los siguientes porcentajes aplicables al inmueble:</p>
+
+<table class="data-table">
+<thead>
+<tr><th>Área de actividad</th><th>Exigido (mínimo)</th><th>Opcional (máximo)</th><th>Adicional sujeto a pago</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="highlight-cell">AAP — Generadora de soportes urbanos</td>
+<td>5%</td>
+<td>Hasta el 15%</td>
+<td>Hasta el 10%</td>
+</tr>
+</tbody>
+</table>
+
+<div class="note-callout">
+<strong>Nota aplicable al proyecto:</strong> Cuando se superen los máximos y adicionales permitidos después del pago compensatorio, esos m² <strong>contarán dentro del I.C. efectivo</strong>.
+</div>
+
+<div class="submod-header" style="font-size:16px;margin-top:20px">Condiciones adicionales</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-car" style="color:var(--lam-accent);margin-right:6px"></i> Estacionamientos vehiculares</div>
+<div class="vol-item-desc">Se exige un mínimo del 5% del área construida. Hasta el 15% puede implementarse de forma opcional, y un 10% adicional queda sujeto a pago compensatorio. Los estacionamientos que superen estos porcentajes no podrán ubicarse en áreas libres de la edificación. El pago compensatorio se calcula según los porcentajes del artículo 390A del Decreto 555.</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-wheelchair" style="color:var(--lam-accent);margin-right:6px"></i> Personas con movilidad reducida (PMR)</div>
+<div class="vol-item-desc">Se debe destinar mínimo el 2% del total de cupos de estacionamiento para personas con movilidad reducida, con las dimensiones mínimas establecidas en la sección 1.23 del manual de normas.</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-bicycle" style="color:var(--lam-accent);margin-right:6px"></i> Bicicletas y micromovilidad</div>
+<div class="vol-item-desc">Para uso residencial: área mínima = número de viviendas × 1,00 m². Para usos no residenciales con área construida ≥ 100 m²: 1,00 m² por cada 100 m² de área construida. Se puede cumplir en superficie o niveles superpuestos. Su área no cuenta como área construida para obligaciones urbanísticas ni para el cálculo de estacionamientos del Art. 389, y puede contabilizarse dentro del equipamiento comunal privado.</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-bolt" style="color:var(--lam-accent);margin-right:6px"></i> Vehículos cero emisiones</div>
+<div class="vol-item-desc">Se debe destinar mínimo el 2% del total de cupos para vehículos cero emisiones. Aplican los beneficios de aumento de área para estacionamientos del Decreto Distrital 582 de 2023 sobre Ecourbanismo y Construcción Sostenible.</div>
+</div>
+</div>
+</div>
+
+<!-- 2.6 ELEMENTOS DE VOLUMETRÍA -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-cube"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">2.6 — Elementos de volumetría</div>
+<div class="section-header-sub">Empates, antejardines, aislamientos, retrocesos y voladizos</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<p class="submod-intro">Los siguientes elementos volumétricos condicionan la ocupación y la forma del edificio, determinando en última instancia el <strong>índice de construcción efectivo real</strong> del proyecto.</p>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-tree" style="color:var(--lam-accent);margin-right:6px"></i> Antejardines</div>
+<div class="vol-item-desc">Se <strong>exigen antejardines</strong> para este predio. Dimensión mínima: <strong>5,00 m</strong>.</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-arrows-alt-v" style="color:var(--lam-accent);margin-right:6px"></i> Empates en altura (aislamientos posteriores y laterales)</div>
+<div class="vol-item-desc"><strong>Un lindero colindante:</strong> En predios con un lindero lateral colindante a edificaciones sin aislamiento: (1) con altura superior a la reglamentaria, se permite empate volumétrico con el predio vecino en una longitud de fachada máxima de <strong>cinco metros</strong>, a partir de la cual debe cumplirse la altura reglamentaria; (2) con altura inferior a la reglamentaria, no se exige empate de alturas.</div>
+<div class="vol-item-desc" style="margin-top:8px"><strong>Ambos linderos laterales:</strong> En predios que comparten lindero lateral por ambos costados con edificaciones sin aislamiento y con alturas superiores a la reglamentaria: (3) si las edificaciones colindantes tienen alturas diferentes entre sí, se aplica la altura existente menor y se permite empate volumétrico con la altura mayor en una longitud de fachada no superior a cinco metros; (4) si las colindantes tienen igual altura entre sí, se permite prever esa misma dimensión de altura en el nuevo proyecto.</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-arrows-alt-h" style="color:var(--lam-accent);margin-right:6px"></i> Aislamientos posteriores</div>
+<div class="vol-item-desc" style="margin-bottom:10px">Dimensión mínima del aislamiento posterior según altura de la edificación, para <strong>tratamiento de Consolidación</strong> (mapas Nos. CU-5.4.2 a CU-5.4.33). Rango resaltado: <strong>altura propuesta del proyecto — 5 pisos</strong>.</div>
+<table class="data-table" style="margin-top:0">
+<colgroup>
+<col style="width:52%">
+<col style="width:28%">
+<col style="width:20%">
+</colgroup>
+<thead>
+<tr><th>Concepto</th><th style="text-align:right">Total (COP)</th><th style="text-align:center">% / Ventas</th></tr>
+</thead>
+<tbody>
+<tr><td>Hasta 3 pisos</td><td style="text-align:center">3</td></tr>
+<td class="highlight-cell">Venta vivienda<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">1.115 m² vendibles × <span id="er-pvm2-viv">$11.000.000</span>/m²</div></td>
+<td style="text-align:right;font-weight:700" id="er-venta-viv">$12.265.000.000</td>
+<td style="text-align:center" id="er-pct-viv">100,0%</td>
+<tr><td>De 19 a 22 pisos</td><td style="text-align:center">14</td></tr>
+<tr><td>De 23 a 25 pisos</td><td style="text-align:center">16</td></tr>
+<tr><td>De 26 a 28 pisos</td><td style="text-align:center">18</td></tr>
+<td style="text-align:right" class="accent-cell" id="er-total-ventas">$12.265.000.000</td>
+<td style="text-align:center" class="accent-cell">100%</td>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-compress-arrows-alt" style="color:var(--lam-accent);margin-right:6px"></i> Aislamientos laterales</div>
+<div class="vol-item-desc">La dimensión mínima del aislamiento lateral corresponde a <strong>1/5 de la altura en metros</strong> que alcance la edificación, medida desde el nivel de exigencia, del nivel de empate, o del previsto por la edificación proyectada. Esta dimensión mínima <strong>no podrá ser inferior a 4,00 metros</strong> en el tratamiento de Consolidación y solo aplica para predios en <strong>tipología aislada</strong>.</div>
+</div>
+<colgroup>
+<col style="width:52%">
+<col style="width:28%">
+<col style="width:20%">
+</colgroup>
+
+<tr><th>Concepto</th><th style="text-align:right">Total (COP)</th><th style="text-align:center">% / Ventas</th></tr>
+<div class="vol-item-title"><i class="fas fa-road" style="color:var(--lam-accent);margin-right:6px"></i> Retrocesos contra espacio público</div>
+<div class="vol-item-desc" style="margin-bottom:10px">La altura de las edificaciones en su plano de fachada frente a espacio público se regula según la distancia (D) entre el paramento de construcción propuesto y el lindero del predio separado por espacio público. <em>Regla común a todos los tratamientos.</em></div>
+<table class="data-table" style="margin-top:0">
+<td class="highlight-cell"><i class="fas fa-hard-hat" style="color:var(--lam-accent);margin-right:6px"></i> Costos directos de construcción<div style="font-size:11px;color:var(--lam-gray);margin-top:4px" id="er-directo-det">2.144 m² × $2.500.000</div></td>
+<tr><th>Distancia al espacio público (D)</th><th style="text-align:center">Altura límite de fachada (A)</th></tr>
+</thead>
+<tr><td>Menor o igual a 30 metros</td><td style="text-align:center"><strong>A = 2,5D</strong><br><span style="font-size:11px;color:var(--lam-gray)">2,5 veces la distancia entre el paramento y el lindero del predio</span></td></tr>
+<tr><td>Mayor a 30 metros</td><td style="text-align:center">No aplica</td></tr>
+<td class="highlight-cell"><i class="fas fa-drafting-compass" style="color:var(--lam-accent);margin-right:6px"></i> Honorarios diseño terceros<div style="font-size:11px;color:var(--lam-gray);margin-top:4px" id="er-diseno-det">2% sobre ventas</div></td>
+</table>
+</div>
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-expand-alt" style="color:var(--lam-accent);margin-right:6px"></i> Voladizos</div>
+<td class="highlight-cell"><i class="fas fa-user-tie" style="color:var(--lam-accent);margin-right:6px"></i> Honorarios propios<div style="font-size:11px;color:var(--lam-gray);margin-top:4px" id="er-honor-det">9% sobre ventas</div></td>
+<div class="vol-item-desc" style="margin-top:10px"><strong>Dimensionamiento máximo de voladizos.</strong> Para este predio, por ancho de vía, aplica el rango resaltado <strong>(15 — 22 m)</strong>:</div>
+<table class="data-table" style="margin-top:8px">
+<tr><th>Perfil vial del frente del predio</th><th style="text-align:center">Con antejardín / APAUP / control ambiental</th><th style="text-align:center">Sin antejardín</th></tr>
+</thead>
+<tbody>
+<tr><td>Menor o igual a 6,00 m</td><td style="text-align:center" colspan="2">No se permite</td></tr>
+<tr><td>Mayor a 6,00 y hasta 10,00 m</td><td style="text-align:center">0,60 m</td><td style="text-align:center" rowspan="4">0,60 m</td></tr>
+<tr><td>Mayor a 10,00 y hasta 15,00 m</td><td style="text-align:center">0,80 m</td></tr>
+<tr class="accent-cell"><td class="accent-cell"><strong>Mayor a 15,00 y hasta 22,00 m</strong></td><td class="accent-cell" style="text-align:center"><strong>1,00 m</strong></td></tr>
+<tr><td>Mayor a 22,00 m y malla vial arterial</td><td style="text-align:center">1,50 m</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- 2.7 EQUIPAMIENTO COMUNAL PRIVADO -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-users"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">2.7 — Equipamiento comunal privado</div>
+<div class="section-header-sub">Exigencias, porcentajes de destinación y condiciones</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<p class="submod-intro">El equipamiento comunal privado corresponde a las áreas destinadas al uso y goce de los residentes del proyecto. Su exigencia varía según el tipo de vivienda y la cantidad de unidades.</p>
+
+<table class="data-table">
+<thead>
+<tr><th>Tipo</th><th>Exigencia</th><th>Detalle</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="highlight-cell">Vivienda VIS</td>
+<td>6 m² por unidad</td>
+<td>Aplicable a las primeras 150 viviendas</td>
+</tr>
+<tr>
+<td class="highlight-cell">Vivienda VIS (&gt;150)</td>
+<td>8.50 m² por unidad</td>
+<td>Aplicable a las unidades por encima de 150</td>
+</tr>
+<tr>
+<td class="highlight-cell">Vivienda NO VIS</td>
+<td>10 m² por cada 80 m²</td>
+<td>Sobre área construida de vivienda</td>
+</tr>
+<tr>
+<td class="highlight-cell">Vivienda colectiva y soluciones habitacionales con servicios</td>
+<td>N° total de unidades × (162 / área habitable de la unidad promedio)</td>
+<td>Según Decreto 122 de 2023</td>
+</tr>
+<tr>
+<td class="highlight-cell">Comercio</td>
+<td>10 m² por cada 120 m²</td>
+<td>Sobre área construida del uso</td>
+</tr>
+</tbody>
+</table>
+
+<div class="submod-header" style="font-size:16px;margin-top:20px">Distribución del equipamiento</div>
+<div class="info-row">
+<span class="info-row-label">Zonas verdes y recreativas</span>
+<span class="info-row-value">Mínimo 40% — primer piso y cubiertas</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Servicios comunales</span>
+<span class="info-row-value">Mínimo 20%</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Bicicletas, cero emisiones y PMR</span>
+<span class="info-row-value">Según exigencia</span>
+</div>
+
+<div class="note-callout">
+<strong>Elementos permitidos:</strong> Salones comunales, gimnasios, zonas BBQ, coworking, lavanderías, bicicleteros, terrazas recreativas, zonas verdes, huertos urbanos y espacios de bienestar. Consultar condiciones específicas en el manual de normas para elementos no permitidos.
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- ===================== MÓDULO 3: ESTUDIO DE MERCADO ===================== -->
+<div class="panel" id="panel-3">
+
+<!-- 3.1 DEMANDA DEL MERCADO -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-chart-area"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">3.1 — Demanda del mercado</div>
+<div class="section-header-sub">Demografía, asequibilidad y comportamiento del comprador NO VIS</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<p class="submod-intro">El análisis de la demanda se basa en fuentes oficiales y gremiales actualizadas: <strong>DANE</strong> (Proyecciones de Población 2025 y Encuesta Multipropósito Bogotá-Cundinamarca 2021), <strong>Secretaría Distrital de Planeación</strong>, <strong>Camacol Coordenada Urbana</strong> (balance 2025), <strong>BBVA Research</strong>, <strong>Fedelonjas</strong>, <strong>CBRE Colombia</strong>, <strong>Tinsa Colombia</strong> y portales especializados (Vivienda.com.co, Fincaraíz, Metrocuadrado, Airbtics).</p>
+
+<!-- DEMOGRAFÍA -->
+<div class="submod-header" style="font-size:16px">Marco demográfico de Bogotá</div>
+
+<div class="two-col">
+<div class="chart-box">
+<div class="chart-box-title">Tamaño promedio del hogar</div>
+<div class="chart-box-sub">Bogotá urbana · Encuesta Multipropósito DANE-SDP</div>
+<div class="chart-wrap"><canvas id="chartHogar"></canvas></div>
+</div>
+<div class="chart-box">
+<div class="chart-box-title">Composición de hogares 2021</div>
+<div class="chart-box-sub">El 80,7% de hogares tiene 2+ personas</div>
+<div class="chart-wrap"><canvas id="chartComposicion"></canvas></div>
+</div>
+</div>
+
+<div class="norm-box" style="margin-top:16px">
+<div class="norm-box-title">Hallazgos demográficos clave</div>
+<div class="norm-box-text">
+• Bogotá alcanza pico poblacional en 2025 con <strong>~7.94 millones</strong>; a partir de ese año la población decrece pero los hogares siguen creciendo (proyección SDP: <strong>3.5 millones de hogares para 2035</strong>)<br>
+• Tamaño promedio del hogar cayó de <strong>3.16 personas (2014) → 2.79 (2021)</strong>, una contracción del 12% en 7 años<br>
+• Hogares unipersonales pasaron de <strong>5.3% (2011) → 19.3% (2021)</strong> — pero el 80.7% restante tiene 2 o más personas<br>
+• Jefatura femenina urbana creció de <strong>33% (2011) → 45.9% (2021)</strong><br>
+• <strong>60.7% de las viviendas en Bogotá son apartamentos</strong> y la preferencia por apartamento sobre casa concentra el 73% de las búsquedas en 2025
+</div>
+</div>
+
+<!-- ASEQUIBILIDAD -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Asequibilidad — la aritmética que define la oferta</div>
+<p class="submod-intro">El ingreso promedio del hogar bogotano es de <strong>$5.1 millones mensuales</strong> (Informe Sectorial de Vivienda 2025) pero ese dato corresponde al promedio de <strong>toda la ciudad, todos los estratos.</strong> El mercado objetivo de este proyecto en estrato 5 se ubica en los <strong>deciles 9 y 10</strong> de ingresos de Bogotá, donde los hogares de doble ingreso alcanzan mayoritariamente entre <strong>$9 y $13 millones mensuales</strong> combinados (referencia: análisis de asequibilidad por UPZ, U. Andes / El Tiempo 2024; clasificación ANIF clase alta >$8.4M/hogar). Esta tabla muestra qué producto podría comprar cada nivel de ingreso de los <strong>deciles 9 y 10</strong>, asumiendo cuota inicial del 30% y crédito a 15 años con tasa hipotecaria ~12% E.A.:</p>
+
+<table class="data-table">
+<thead>
+<tr><th>Producto</th><th style="text-align:center">Área</th><th style="text-align:center">Precio (a $10M/m²)</th><th style="text-align:center">Cuota inicial 30%</th><th style="text-align:center">Cuota mensual</th><th style="text-align:center">Ingreso requerido</th></tr>
+</thead>
+<tbody>
+<tr><td class="highlight-cell">1 alcoba compacta</td><td style="text-align:center">40 m²</td><td style="text-align:center">$400M</td><td style="text-align:center">$120M</td><td style="text-align:center">~$3.1M</td><td style="text-align:center">~$9-10M</td></tr>
+<tr><td class="highlight-cell">1 alcoba mas estudio</td><td style="text-align:center">55 m²</td><td style="text-align:center">$550M</td><td style="text-align:center">$165M</td><td style="text-align:center">~$4.3M</td><td style="text-align:center">~$13M</td></tr>
+<tr><td class="highlight-cell">2 alcobas estándar</td><td style="text-align:center">65 m²</td><td style="text-align:center">$650M</td><td style="text-align:center">$195M</td><td style="text-align:center">~$5.0M</td><td style="text-align:center">~$15M</td></tr>
+<tr><td class="highlight-cell">3 alcobas</td><td style="text-align:center">85 m²</td><td style="text-align:center">$850M</td><td style="text-align:center">$255M</td><td style="text-align:center">~$6.6M</td><td style="text-align:center">~$20M</td></tr>
+</tbody>
+</table>
+
+<div class="note-callout" style="margin-top:12px">
+<strong>Lectura:</strong> Solo el percentil superior puede comprar 2 alcobas estándar o más en estrato 5 zona Niza. Esto explica la concentración de la oferta de la zona en áreas pequeñas: <strong>es lo que más gente puede pagar, no necesariamente lo que más gente quiere</strong>. La diferencia entre lo deseado y lo asequible abre el espacio de la demanda insatisfecha que se analiza más adelante.
+</div>
+
+<!-- COMPORTAMIENTO COMPRADOR -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Comportamiento del comprador y del mercado</div>
+
+<div class="two-col">
+<div class="chart-box">
+<div class="chart-box-title">Búsqueda inmobiliaria 2025</div>
+<div class="chart-box-sub">Arriendo vs compra · Bogotá</div>
+<div class="chart-wrap"><canvas id="chartBusqueda"></canvas></div>
+</div>
+<div class="chart-box">
+<div class="chart-box-title">Crecimiento de ventas por segmento</div>
+<div class="chart-box-sub">Variación anual 2025 · Camacol</div>
+<div class="chart-wrap"><canvas id="chartSegmentos"></canvas></div>
+</div>
+</div>
+
+<div class="norm-box" style="margin-top:16px">
+<div class="norm-box-title">Hallazgos del comportamiento del mercado</div>
+<div class="norm-box-text">
+• <strong>71% de las consultas inmobiliarias en 2025 fueron para arriendo</strong>, solo 29% para compra. Bogotá tiene 40.4% de población viviendo en arriendo (BID)<br>
+• La oferta de vivienda nueva en Colombia ha caído <strong>19 meses consecutivos</strong>; en octubre de 2025 era de 156 mil unidades, 14 mil menos que el año anterior<br>
+• Bogotá vendió <strong>34.426 unidades</strong> de vivienda nueva en enero-septiembre 2025, +17.8% vs 2024<br>
+• El segmento <strong>NO VIS lidera el crecimiento nacional</strong> (+18.7% en ventas, -10% en desistimientos) — es el más estable y resiliente<br>
+• <strong>El 36.6% de los compradores</strong> de vivienda en Bogotá tiene entre 25 y 35 años
+</div>
+</div>
+
+<!-- MODELO DE NEGOCIO -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Modelos de negocio aplicables al proyecto</div>
+
+<table class="data-table">
+<thead>
+<tr><th>Modelo</th><th>Atractivo</th><th>Riesgos</th><th>Aplicabilidad al proyecto</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="highlight-cell">Renta corta (Airbnb)</td>
+<td>Rentabilidad teórica 25-40% por encima de renta tradicional</td>
+<td><strong>Riesgo regulatorio crítico</strong> (decreto MinCIT dic 2025), zona Niza no es Airbnb fuerte, restricciones PH crecientes</td>
+<td><span class="tag" style="background:rgba(180,60,60,0.15);color:#7a1f1f">No recomendado como motor</span></td>
+</tr>
+<tr>
+<td class="highlight-cell">Multifamily institucional</td>
+<td>Modelo en alza con respaldo de fondos (Compass+Bancolombia, CCLA, Parque Arauco)</td>
+<td>Requiere capital paciente o fondo asociado; un solo dueño del edificio</td>
+<td><span class="tag tag-gray">Excede estructura habitual</span></td>
+</tr>
+<tr>
+<td class="highlight-cell">Venta tradicional</td>
+<td>Modelo mejor entendido por la cadena local; 65% de proyectos venden 80%+ antes de iniciar obra (BBVA)</td>
+<td>Comprador estrato 5 restringido por tasas; requiere plazos CI extendidos</td>
+<td><span class="tag tag-green">Recomendado</span></td>
+</tr>
+<tr>
+<td class="highlight-cell">Híbrido venta + renta larga</td>
+<td>Captura el 71% de demanda de arriendo a través del comprador-inversionista; sin riesgo Airbnb</td>
+<td>Requiere reglamento de PH bien diseñado para diferenciar renta larga (≥6 meses) de renta corta</td>
+<td><span class="tag tag-accent">Recomendación principal</span></td>
+</tr>
+</tbody>
+</table>
+
+<div class="note-callout" style="margin-top:12px">
+<strong>Conclusión del modelo de negocio:</strong> venta tradicional con producto y reglamento de PH pensados para residente permanente y apertura a inversionista en renta larga (mínimo 6 meses), restringiendo o regulando explícitamente la renta corta. Esto diferencia el proyecto frente a la competencia "Airbnb-friendly" de áreas chicas y reduce la dependencia del ciclo regulatorio del turismo.
+</div>
+
+</div>
+</div>
+
+<!-- 3.2 COMPETENCIA -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-binoculars"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">3.2 — Competencia — Oferta del mercado</div>
+<div class="section-header-sub">Levantamiento de campo, matriz de 6 proyectos y lecturas críticas</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<p class="submod-intro">La investigación de competencia incluyó <strong>visitas a campo, fuentes primarias y secundarias</strong>, y análisis de las plataformas digitales de cada desarrollo en el radio de influencia del proyecto. Se levantaron 6 proyectos en Niza, Puente Largo y La Castellana, incluyendo NO VIS y VIS, dado que ambos compiten por el comprador-inversionista de la zona desde rangos de precio distintos.</p>
+
+<!-- MAPA DE COMPETENCIA -->
+<div class="map-container market-map-shell">
+<div id="marketCompetitionMap" class="market-map" aria-label="Mapa interactivo de proyectos de competencia"></div>
+</div>
+
+<!-- CARDS DE COMPETENCIA -->
+<div class="submod-header" style="font-size:16px">Proyectos identificados</div>
+<div class="comp-grid">
+<div class="comp-card">
+<div class="comp-card-img"><img src="images/CastelloPi.png" alt="Proyecto Castello PI"></div>
+<div class="comp-card-body">
+<div class="comp-card-name">Castello PI</div>
+<div class="comp-card-address">Cl. 105 # 54-49 · NO VIS · Estrato 5</div>
+<div class="comp-card-stats">
+<span class="comp-stat">$10.07M/m²</span>
+<span class="comp-stat">33 und</span>
+<span class="comp-stat">20 — 49 m²</span>
+<span class="comp-stat">48% vendido</span>
+</div>
+</div>
+</div>
+<div class="comp-card">
+<div class="comp-card-img"><img src="images/Albura.png" alt="Proyecto Albura"></div>
+<div class="comp-card-body">
+<div class="comp-card-name">Albura</div>
+<div class="comp-card-address">Cr. 68A # 105-73 · VIS Renovación · Estrato 4</div>
+<div class="comp-card-stats">
+<span class="comp-stat">$8.75M/m²</span>
+<span class="comp-stat">1.260 und</span>
+<span class="comp-stat">37 — 41 m²</span>
+<span class="comp-stat">67% vendido</span>
+</div>
+</div>
+</div>
+<div class="comp-card">
+<div class="comp-card-img"><img src="images/Lagom.png" alt="Proyecto Lagom"></div>
+<div class="comp-card-body">
+<div class="comp-card-name">Lagom</div>
+<div class="comp-card-address">Cr. 45A # 106-15 · NO VIS · Estrato 5</div>
+<div class="comp-card-stats">
+<span class="comp-stat">$10.15M/m²</span>
+<span class="comp-stat">39 und</span>
+<span class="comp-stat">27 — 49 m²</span>
+<span class="comp-stat">100% vendido</span>
+</div>
+</div>
+</div>
+<div class="comp-card">
+<div class="comp-card-img"><img src="images/minimal.png" alt="Proyecto Minimal 106"></div>
+<div class="comp-card-body">
+<div class="comp-card-name">Minimal 106</div>
+<div class="comp-card-address">Cr. 54 # 106-38 · VIS · Estrato 5</div>
+<div class="comp-card-stats">
+<span class="comp-stat">$11.73M/m²</span>
+<span class="comp-stat">40 und</span>
+<span class="comp-stat">20 m²</span>
+<span class="comp-stat">70% vendido</span>
+</div>
+</div>
+</div>
+<div class="comp-card">
+<div class="comp-card-img"><img src="images/Vival.png" alt="Proyecto Vival de la Alameda"></div>
+<div class="comp-card-body">
+<div class="comp-card-name">Vival de la Alameda</div>
+<div class="comp-card-address">Cl. 108 # 51-55 · NO VIS · Estrato 5</div>
+<div class="comp-card-stats">
+<span class="comp-stat">$10.40M/m²</span>
+<span class="comp-stat">80 und</span>
+<span class="comp-stat">49 — 98 m²</span>
+<span class="comp-stat">99% vendido</span>
+</div>
+</div>
+</div>
+<div class="comp-card">
+<div class="comp-card-img"><img src="images/Zento.png" alt="Proyecto Zento"></div>
+<div class="comp-card-body">
+<div class="comp-card-name">Zento</div>
+<div class="comp-card-address">Cr. 53 # 100-25 · NO VIS · Estrato 5</div>
+<div class="comp-card-stats">
+<span class="comp-stat">$12.73M/m²</span>
+<span class="comp-stat">1.255 und</span>
+<span class="comp-stat">30 — 102 m²</span>
+<span class="comp-stat">57% vendido</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MATRIZ COMPLETA -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Matriz comparativa general</div>
+<div class="matrix-scroll">
+<table class="data-table data-table--centered data-table--project-left">
+<thead>
+<tr><th>Proyecto</th><th>Tipo</th><th>Descripción</th><th>Dirección</th><th>Estrato</th><th>Unidades</th><th>Vendidas</th><th>Vel/mes</th></tr>
+</thead>
+<tbody>
+<tr><td class="highlight-cell">Castello PI</td><td>NO VIS</td><td>1 torre, 6 pisos, 6 aptos/piso</td><td>Cl. 105 # 54-49</td><td>5</td><td>33</td><td>16 (48%)</td><td>2</td></tr>
+<tr><td class="highlight-cell">Albura</td><td>VIS RENOV</td><td>4 torres, 26-28 pisos</td><td>Cr. 68A # 105-73</td><td>4</td><td>1.260</td><td>846 (67%)</td><td>56</td></tr>
+<tr><td class="highlight-cell">Lagom</td><td>NO VIS</td><td>1 torre, 8 pisos</td><td>Cr. 45A # 106-15</td><td>5</td><td>39</td><td>39 (100%)</td><td>7</td></tr>
+<tr><td class="highlight-cell">Minimal 106</td><td>VIS</td><td>1 torre, 6 pisos, 10 aptos/piso</td><td>Cr. 54 # 106-38</td><td>5</td><td>40</td><td>28 (70%)</td><td>3</td></tr>
+<tr><td class="highlight-cell">Vival de la Alameda</td><td>NO VIS</td><td>2 torres, 5 pisos</td><td>Cl. 108 # 51-55</td><td>5</td><td>80</td><td>79 (99%)</td><td>2</td></tr>
+<tr><td class="highlight-cell">Zento</td><td>NO VIS</td><td>7 torres, 11 pisos</td><td>Cr. 53 # 100-25</td><td>5</td><td>1.255</td><td>721 (57%)</td><td>32</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- MATRIZ DE FINANCIACIÓN -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Matriz comparativa financiación</div>
+<div class="matrix-scroll">
+<table class="data-table data-table--centered data-table--project-left">
+<thead>
+<tr><th>Proyecto</th><th>Lanzamiento</th><th>Ini. obra</th><th>Plazo C.I. actual</th><th>Plazo C.I. lanzamiento</th><th>Cuota inicial</th><th>Renta corta</th><th>Certf. ambiental</th></tr>
+</thead>
+<tbody>
+<tr><td class="highlight-cell">Castello PI</td><td>Jun 2025</td><td>N/A</td><td>16 a 18 meses</td><td>16 a 18 meses</td><td>30%</td><td>Sí</td><td>—</td></tr>
+<tr><td class="highlight-cell">Albura</td><td>Feb 2025</td><td>Mar 2027</td><td>29 a 38 meses</td><td>37 a 42 meses</td><td>30%</td><td>No</td><td>En proceso</td></tr>
+<tr><td class="highlight-cell">Lagom</td><td>Ene 2025</td><td>Jun 2025</td><td>N/A</td><td>20 meses</td><td>30%</td><td>Sí</td><td>—</td></tr>
+<tr><td class="highlight-cell">Minimal 106</td><td>Jun 2025</td><td>Abr 2026</td><td>12 meses</td><td>20 meses</td><td>30%</td><td>Sí</td><td>—</td></tr>
+<tr><td class="highlight-cell">Vival de la Alameda</td><td>Ene 2024</td><td>Ene 2025</td><td>6 meses</td><td>30 meses</td><td>40%</td><td>N/A</td><td>—</td></tr>
+<tr><td class="highlight-cell">Zento</td><td>Mar 2025</td><td>Feb 2027</td><td>28 a 41 meses</td><td>42 a 45 meses</td><td>30%</td><td>No</td><td>Sí</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- MATRIZ DETALLE PRODUCTOS -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Matriz detalle productos</div>
+<div class="matrix-scroll">
+<table class="data-table data-table--centered data-table--project-left">
+<thead>
+<tr><th>Proyecto</th><th>Áreas (m²)</th><th>$/ m2</th><th>Precio promedio</th><th>Precio desde</th><th>Garajes</th><th>Acabados</th><th>Apto modelo</th></tr>
+</thead>
+<tbody>
+<tr><td class="highlight-cell">Castello PI</td><td>20-23-36-46-49</td><td>$10.07M</td><td>$352M</td><td>$211M</td><td>Adicional (20 M)</td><td>Obra gris o completos</td><td>No</td></tr>
+<tr><td class="highlight-cell">Albura</td><td>37-39-41</td><td>$8.75M</td><td>$336M</td><td>$323M</td><td>1c/6 und viv</td><td>Obra gris</td><td>Sí</td></tr>
+<tr><td class="highlight-cell">Lagom</td><td>27-39-41-49</td><td>$10.15M</td><td>$394M</td><td>$290M</td><td>Ninguno</td><td>Completos</td><td>No</td></tr>
+<tr><td class="highlight-cell">Minimal 106</td><td>20</td><td>$11.73M</td><td>$235M</td><td>$235M</td><td>1c/8 und viv</td><td>Semi completos</td><td>No</td></tr>
+<tr><td class="highlight-cell">Vival de la Alameda</td><td>49-56-72-76-88-98</td><td>$10.40M</td><td>$771M</td><td>$469M</td><td>1 y 2c/1 und viv</td><td>Completos</td><td>No</td></tr>
+<tr><td class="highlight-cell">Zento</td><td>30-38-43-58-67-72-77-89-95-102</td><td>$12.73M</td><td>$871M</td><td>$343M</td><td>1 a 1, 2 a 1 y 1 a 8</td><td>Completos</td><td>Sí</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- AMENITIES -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Amenities y zonas comunes</div>
+<div class="matrix-scroll">
+<table class="data-table">
+<thead>
+<tr><th>Amenity</th><th>Castello PI</th><th>Albura</th><th>Lagom</th><th>Minimal 106</th><th>Vival</th><th>Zento</th></tr>
+</thead>
+<tbody>
+<tr><td class="highlight-cell">Portería 24h / Ascensor</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td class="highlight-cell">Gimnasio</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td class="highlight-cell">Coworking</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td class="highlight-cell">Terraza / BBQ</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td class="highlight-cell">Lavandería comunal</td><td>✓</td><td>—</td><td>—</td><td>✓</td><td>—</td><td>✓</td></tr>
+<tr><td class="highlight-cell">Bicicleteros</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td class="highlight-cell">Zona pet-friendly</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+<tr><td class="highlight-cell">Parque infantil</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+<tr><td class="highlight-cell">Cargador eléctrico</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td class="highlight-cell">Certificación sostenible</td><td>—</td><td>En proceso</td><td>—</td><td>—</td><td>—</td><td>Sí</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note-callout" style="margin-top:12px">
+<strong>Lectura:</strong> De acuerdo con los datos recolectados y el tipo de proyecto probable en el sector se recomienda tener de manera indispensable los siguientes amenities para ser competitivos: Portería 24h, Gimnasio, Coworking, Terraza / BBQ, Bicicleteros, Zona pet-friendly.
+</div>
+
+<!-- GRÁFICA VELOCIDAD VS ÁREA PROMEDIO -->
+<div class="two-col" style="margin-top:24px">
+<div class="chart-box">
+<div class="chart-box-title">Velocidad de venta (und/mes)</div>
+<div class="chart-box-sub">Por proyecto · Levantamiento LAM</div>
+<div class="chart-wrap"><canvas id="chartVelocidad"></canvas></div>
+</div>
+<div class="chart-box">
+<div class="chart-box-title">Precio por m² vendible</div>
+<div class="chart-box-sub">COP millones · Banda estrecha en NO VIS</div>
+<div class="chart-wrap"><canvas id="chartPrecios"></canvas></div>
+</div>
+</div>
+
+<!-- LECTURAS CRÍTICAS -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Lecturas críticas de la oferta</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-ruler" style="color:var(--lam-accent);margin-right:6px"></i> Sobre áreas — el producto que se agota y nadie repone</div>
+<div class="vol-item-desc">De los 6 proyectos analizados, <strong>Lagom es el referente</strong> directo en escala comparable, NO VIS estrato 5, y la velocidad de venta más alta de la zona con <strong>7 und/mes</strong>. Su producto —<strong>apartamentos de 27 a 49 m²</strong> con acabados completos— respondió a una demanda concreta: parejas jóvenes sin hijos que se ajustan para poder vivir en estrato 5, acomodándose en un apartamento de <strong>1 alcoba + estudio en el rango de 40-50 m²</strong>. Hoy ese producto está agotado y ningún competidor activo en la zona lo está reponiendo a esa escala.</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-dollar-sign" style="color:var(--lam-accent);margin-right:6px"></i> Sobre precios — banda estrecha como techo del mercado</div>
+<div class="vol-item-desc">El precio NO VIS ya no opera en una sola banda: los proyectos comparables van de <strong>$10.07M a $12.73M por m²</strong>. Castello PI, Lagom y Vival se agrupan cerca de $10M, mientras <strong>Zento se ubica como outlier alto</strong> por escala, mix amplio y ticket superior. VIS, por su parte, se mueve entre <strong>$8.75M y $11.73M</strong> por m².</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-tachometer-alt" style="color:var(--lam-accent);margin-right:6px"></i> Sobre velocidad — el plazo de cuota inicial es la palanca clave</div>
+<div class="vol-item-desc">Albura y Zento, con el plazo más extendido del mercado (29-42 meses), vende 56 y 42 und/mes respectivamente y absorben parte del comprador-inversionista de áreas chicas. Esto demuestra que el plazo de cuota inicial es la palanca competitiva más importante, especialmente para el comprador joven o el inversionista.</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-bed" style="color:var(--lam-accent);margin-right:6px"></i> Sobre renta corta — saturación + riesgo regulatorio</div>
+<div class="vol-item-desc">3 de 6 proyectos exploran renta corta ofreciendo Vivienda turística (los de áreas pequeñas). Los tres que no (Vival, Zento y Albura) tienen perfiles distintos: Vival apunta a residente permanente con áreas medianas y grandes, mientras Zento compite como oferta masiva NO VIS con mix amplio de 30 a 102 m² y ticket alto y finalmente Albura abarca el VIS de Renovación..</div>
+</div>
+
+<!-- ALERTAS ESTRATÉGICAS -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Alertas estratégicas de la oferta</div>
+
+<div class="norm-box" style="background:#79744E;margin-top:8px">
+<div class="norm-box-title"><i class="fas fa-exclamation-triangle" style="margin-right:8px"></i> Albura es un disruptor masivo a 7 cuadras</div>
+<div class="norm-box-text">1.260 unidades VIS RENOV a $8.75M/m² sin acabados, vendiendo <strong>56 und/mes</strong> con plazos de cuota inicial de hasta 42 meses. Está absorbiendo parte del comprador-inversionista de áreas pequeñas. Razón adicional para no competir en el segmento de 35-40 m² puro y diferenciarse hacia áreas o mas pequeñas o medianas.</div>
+</div>
+
+<div class="norm-box" style="background:#79744E;margin-top:8px">
+<div class="norm-box-title"><i class="fas fa-exclamation-triangle" style="margin-right:8px"></i> Riesgo regulatorio sobre renta corta</div>
+<div class="norm-box-text">En diciembre de 2025 el MinCIT propuso un decreto que el sector ha calificado como un potencial "apagón digital" para Airbnb en Colombia. A esto se suma el conflicto creciente con reglamentos de propiedad horizontal. <strong>En Medellín las cifras de Airbnb cayeron 31% entre 2023 y 2024</strong>. Si el proyecto entrega en 2027-2028, es muy probable que para entonces el marco regulatorio ya esté ajustado. <strong>Diseñar el proyecto para depender de Airbnb es asumir riesgo coyuntural alto.</strong></div>
+</div>
+
+<div class="norm-box" style="background:var(--lam-card);margin-top:8px">
+<div class="norm-box-title"><i class="fas fa-lightbulb" style="margin-right:8px"></i> Demanda agotada en segmento objetivo</div>
+<div class="norm-box-text">La demanda agotada del segmento de (40-50 m²) en proyectos como Lagom y Zento es un fenómeno que responde al promedio de los hogares bogotanos (2.79 personas), como el de las parejas sin hijos que se encuentra en aumento; su capacidad de adaptarse a productos de áreas medianas-pequeñas que respondan a las necesidades de distribución, mientras el precio se ajusta a los ingresos del comprador objetivo.</div>
+</div>
+
+<!-- FODA DEL PROYECTO -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Análisis FODA del proyecto</div>
+<div class="foda-grid">
+<div class="foda-card foda-card--f">
+<div class="foda-card-title">Fortalezas</div>
+<ul class="foda-card-list">
+<li>Ubicación en Niza/Puente Largo, barrio consolidado residencial estrato 5. Lote esquinero, 3 de 4 fachadas a exterior</li>
+<li>Conectividad TransMilenio (estación Puente Largo cercana)</li>
+<li>Rodeado de parques y zonas verdes del sector</li>
+<li>Localizado en cercanía a diferentes zonas comerciales como Carulla, 3 elefantes, bodytech, e iserra 100</li>
+</ul>
+</div>
+<div class="foda-card foda-card--o">
+<div class="foda-card-title">Oportunidades</div>
+<ul class="foda-card-list">
+<li>NO VIS lidera el crecimiento nacional (+18.7% en ventas 2025)</li>
+<li>Demanda insatisfecha estructural en 50-75 m² (caso Vival)</li>
+<li>71% de búsqueda inmobiliaria es para arriendo — captura vía renta larga</li>
+<li>Hogares más pequeños y formación creciente de hogares unipersonales y parejas sin hijos</li>
+<li>Ventana favorable: oferta cae 19 meses consecutivos en Colombia</li>
+</ul>
+</div>
+<div class="foda-card foda-card--d">
+<div class="foda-card-title">Debilidades</div>
+<ul class="foda-card-list">
+<li>Banda de precios estrecha del mercado ($10.07-10.40M) limita el margen unitario</li>
+<li>Velocidad de venta menor en segmento de áreas medianas grandes (2-3 und/mes)</li>
+<li>Lote de 330 m², resulta en menor escala de proyecto, puede competir en precio y calidad mas no en cantidad o volumen</li>
+</ul>
+</div>
+<div class="foda-card foda-card--a">
+<div class="foda-card-title">Amenazas</div>
+<ul class="foda-card-list">
+<li>Albura como disruptor masivo a 7 cuadras (1.260 und, plazo CI 42 meses)</li>
+<li>Riesgo regulatorio Airbnb (decreto MinCIT en proceso)</li>
+<li>Se anticipa un alza de tasas hipotecarias ya de por si altas (~12% E.A.) para los proximos años, que pueden restringir al comprador estrato 5</li>
+<li>Migración de hogares jóvenes hacia municipios aledaños</li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- 3.3 SEGMENTACIÓN -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-users"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">3.3 — Segmentación, mix y recomendación</div>
+<div class="section-header-sub">Buyer personas, mix de producto sugerido y próximos pasos</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<p class="submod-intro">Cruzando el análisis demográfico, la asequibilidad y la oferta competidora, se identifican <strong>tres perfiles de comprador</strong> con mayor relevancia para el mercado real. La hipótesis estratégica es atender simultáneamente los perfiles dominantes de la zona y capturar la <strong>demanda insatisfecha en el segmento medio</strong> (50-75 m²) que hoy nadie produce, salvo Vival de la Alameda que ya agotó su inventario.</p>
+
+<!-- BUYER PERSONAS -->
+<div class="persona-grid">
+<div class="persona-card">
+<div class="persona-avatar"><i class="fas fa-heart"></i></div>
+<div class="persona-name">Profesional o pareja joven sin hijos</div>
+<div class="persona-desc">Profesional individual o pareja joven sin hijos, con o sin mascota, buscando primera vivienda o una mejora dentro de estrato 5. En el ticket de entrada compran producto compacto para entrar a la zona, pero existe <strong>demanda insatisfecha clara</strong> por unidades de 50-70 m² y 2 alcobas, rango que la zona casi no produce.</div>
+<div class="persona-tags">
+<span class="tag tag-green">28 — 40 años</span>
+<span class="tag tag-gray">Estrato 5</span>
+<span class="tag tag-accent">50-60% del mercado</span>
+</div>
+</div>
+
+<div class="persona-card">
+<div class="persona-avatar"><i class="fas fa-chart-line"></i></div>
+<div class="persona-name">Inversionista renta largo y/o corta</div>
+<div class="persona-desc">Compra para rentar a profesionales con contrato ≥12 meses o para explorar vivienda turística cuando la regulación y el reglamento lo permitan. Busca rentabilidad y valorización, pero debe leerse como un perfil secundario: relevante para absorción, no como motor principal del proyecto por el riesgo regulatorio y la saturación local del nicho de renta corta.</div>
+<div class="persona-tags">
+<span class="tag tag-green">35 — 60 años</span>
+<span class="tag tag-gray">Perfil financiero medio-alto</span>
+<span class="tag tag-accent">25-30% del mercado</span>
+</div>
+</div>
+
+<div class="persona-card">
+<div class="persona-avatar"><i class="fas fa-leaf"></i></div>
+<div class="persona-name">Empty nester / downsize</div>
+<div class="persona-desc">Vende casa familiar más grande de Niza/Pasadena/Puente Largo para reducir. Quiere quedarse en su barrio de toda la vida con menos mantenimiento. Comprador de ticket alto y paciente (caso Vival).</div>
+<div class="persona-tags">
+<span class="tag tag-green">55 — 70 años</span>
+<span class="tag tag-gray">Estrato 5</span>
+<span class="tag tag-accent">10-15% del mercado</span>
+</div>
+</div>
+</div>
+
+<!-- MIX DE PRODUCTO RECOMENDADO -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Mix de producto recomendado — escenario "Demanda insatisfecha"</div>
+<p class="submod-intro">El mix integra los aprendizajes de demanda y oferta: mantener un núcleo competitivo en producto compacto (donde la zona vende rápido) y apostar fuertemente al segmento medio (donde la demanda existe sin competencia directa). El 15% superior captura al empty nester paciente con alto margen unitario.</p>
+
+<table class="data-table">
+<thead>
+<tr><th>Tipología</th><th style="text-align:center">Área privada</th><th style="text-align:center">% del mix</th><th>Comprador objetivo</th><th style="text-align:center">Ticket esperado</th></tr>
+</thead>
+<tbody>
+<tr><td class="highlight-cell">1 alcoba apartaestudio</td><td style="text-align:center">20 a 30 m²</td><td style="text-align:center">15%</td><td>Inversionista renta largo y/o corta</td><td style="text-align:center">$220-300M</td></tr>
+<tr><td class="highlight-cell">1 alcb + estudio o 2 alcb compacta</td><td style="text-align:center">40 a 55 m²</td><td style="text-align:center">45%</td><td>Profesional o pareja joven sin hijos</td><td style="text-align:center">$450-600M</td></tr>
+<tr><td class="highlight-cell">2 alcb + estudio o 3 alcb compacta</td><td style="text-align:center">60 a 75 m²</td><td style="text-align:center">35%</td><td>Pareja joven sin hijos premium, downsize</td><td style="text-align:center">$650-750M</td></tr>
+<tr><td class="highlight-cell">3 alcobas</td><td style="text-align:center">&gt; 80 m²</td><td style="text-align:center">5%</td><td>Empty nester, familia consolidada</td><td style="text-align:center">&gt;$800</td></tr>
+</tbody>
+</table>
+
+<div class="note-callout" style="margin-top:12px">
+<strong>Por qué este mix funciona:</strong><br>
+• El <strong>60% inicial</strong> (apartaestudio + 1 alcb con estudio o 2 alcb compacta) captura el volumen del mercado y combina entrada para inversionista con producto para residente profesional joven y parejas sin hijos que buscan Renta tradicional o primera vivienda.<br>
+• El <strong>30% medio</strong> (2 alcb + estudio o 3 alcb compacta) busca el segmento premium sin sobredimensionar el producto y responde al rango con menor oferta competitiva.<br>
+• El <strong>10% superior</strong> (3 alcobas) captura al empty nester paciente y a la familia consolidada con tickets altos y menor presión competitiva.
+</div>
+
+<!-- DECISIONES ESTRATÉGICAS -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Decisiones estratégicas complementarias</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-clock" style="color:var(--lam-accent);margin-right:6px"></i> Plazo de cuota inicial: 24-30 meses</div>
+<div class="vol-item-desc">Competir con Lagom (20 meses) como mínimo, especialmente para el segmento medio donde el comprador necesita más tiempo de cierre financiero. La velocidad de venta de Lagom (7/mes) vs Abura (56/mes) con 42 meses de CI, demuestra que el plazo CI es la palanca competitiva más fuerte de la zona.</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-paint-roller" style="color:var(--lam-accent);margin-right:6px"></i> Acabados: completos en todo el proyecto</div>
+<div class="vol-item-desc">Diferencia frente a Castello (obra gris opcional) y Albura (obra gris). Justifica el ticket premium en el segmento medio. Elimina la fricción del comprador-residente (el profesional o pareja joven sin hijos no quiere lidiar con remodelación).</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-file-contract" style="color:var(--lam-accent);margin-right:6px"></i> Reglamento de PH: regular renta corta desde el inicio</div>
+<div class="vol-item-desc">Definir desde el principio la política de renta corta. Esta decisión afecta el perfil del comprador, el precio de venta y el posicionamiento. Recomendación: <strong>permitir renta larga (≥6 meses) y restringir renta corta (&lt;30 días)</strong> para proteger el valor del activo y la calidad de vida de los residentes-propietarios.</div>
+</div>
+
+<div class="vol-item">
+<div class="vol-item-title"><i class="fas fa-bullhorn" style="color:var(--lam-accent);margin-right:6px"></i> Estrategia comercial diferenciada</div>
+<div class="vol-item-desc">Material de venta enfocado en residente permanente (profesional o pareja joven sin hijos, empty nester) y no en inversionista de Airbnb. Diferenciar la sala de ventas, el storytelling y los amenities en consecuencia (zonas pet-friendly, coworking de calidad, terrazas de uso residencial — no de fiesta).</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- ===================== MÓDULO 5: CABIDA ARQUITECTÓNICA ===================== -->
+<div class="panel" id="panel-4">
+
+<!-- 5.1 VOLUMETRÍA 3D -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-cube"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">4.1 — Volumetría del proyecto</div>
+<div class="section-header-sub">Carrusel visual de volumetría</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+<div class="cabida-carousel" data-carousel>
+<div class="cabida-carousel-track">
+<article class="cabida-slide is-active" data-slide>
+<img src="images/axonometrica1.png" alt="Axonométrica 1 del proyecto" class="cabida-slide-media">
+</article>
+<article class="cabida-slide" data-slide>
+<img src="images/axonometrica2.png" alt="Axonométrica 2 del proyecto" class="cabida-slide-media">
+</article>
+<article class="cabida-slide" data-slide>
+<img src="images/axonometrica3.png" alt="Axonométrica 3 del proyecto" class="cabida-slide-media">
+</article>
+</div>
+<div class="cabida-carousel-ui" aria-label="Navegación del carrusel">
+<div class="cabida-carousel-dots" role="tablist" aria-label="Slides de volumetría">
+<button type="button" class="cabida-carousel-dot is-active" data-carousel-dot="0" aria-label="Ir al slide 1"></button>
+<button type="button" class="cabida-carousel-dot" data-carousel-dot="1" aria-label="Ir al slide 2"></button>
+<button type="button" class="cabida-carousel-dot" data-carousel-dot="2" aria-label="Ir al slide 3"></button>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:16px;height:16px;border-radius:3px;background:#FFF200;display:inline-block"></span> Vivienda 20-30m2</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:16px;height:16px;border-radius:3px;background:#F08AE8;display:inline-block"></span> Vivienda 40-55m2</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:16px;height:16px;border-radius:3px;background:#8A00FF;display:inline-block"></span> Vivienda 60-75m2</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:16px;height:16px;border-radius:3px;background:#A000A8;display:inline-block"></span> Vivienda &gt;80m2</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:16px;height:16px;border-radius:3px;background:#FF1A1A;display:inline-block"></span> Puntos fijos</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:16px;height:16px;border-radius:3px;background:#d0cdc0;border:1px solid rgba(0,0,0,0.15);display:inline-block"></span> Parqueaderos y Zonas comunes</div>
+</div>
+</div>
+</div>
+
+<!-- 5.2 CUADRO DE ÁREAS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-table"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">4.2 — Cuadro de áreas</div>
+<div class="section-header-sub">Cuadro general, obligaciones en área y obligaciones económicas</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+
+<!-- CUADRO GENERAL -->
+<div class="submod-header" style="font-size:16px">Cuadro general de áreas</div>
+<div class="info-row--dark">
+<span class="info-row-label">Área de terreno</span>
+<span class="info-row-value">330 m²</span>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0">
+<div class="info-row">
+<span class="info-row-label">IC base</span>
+<span class="info-row-value">1,30</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">IC base (m²)</span>
+<span class="info-row-value">429 m²</span>
+</div>
+<div class="info-row--dark">
+<span class="info-row-label">IC efectivo propuesto</span>
+<span class="info-row-value">3,4</span>
+</div>
+<div class="info-row--dark">
+<span class="info-row-label">IC propuesto (m²)</span>
+<span class="info-row-value">1.115 m²</span>
+</div>
+</div>
+
+<!-- CUADRO POR PISO -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Cuadro de áreas por piso</div>
+<div class="matrix-scroll">
+<table class="data-table">
+<thead>
+<tr><th>Piso</th><th style="text-align:center">Viviendas (#)</th><th style="text-align:center">Vendible Vivienda (m²)</th><th style="text-align:center">Puntos fijos (m²)</th><th style="text-align:center">Parqueaderos (m²)</th><th style="text-align:center">Bicicl. Y E.Comunal. (m²)</th><th style="text-align:center">Total Construido (m²)</th></tr>
+</thead>
+<tbody>
+<tr><td class="highlight-cell">Sótano 1</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center">28</td><td style="text-align:center">302</td><td style="text-align:center">0</td><td style="text-align:center" class="accent-cell">330</td></tr>
+<tr><td class="highlight-cell">Semisotano</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center">28</td><td style="text-align:center">231</td><td style="text-align:center">0</td><td style="text-align:center" class="accent-cell">259</td></tr>
+<tr><td class="highlight-cell">Piso 1</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center">35</td><td style="text-align:center">139</td><td style="text-align:center">68</td><td style="text-align:center" class="accent-cell">242</td></tr>
+<tr><td class="highlight-cell">Piso 2</td><td style="text-align:center">5</td><td style="text-align:center">223</td><td style="text-align:center">33</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center" class="accent-cell">256</td></tr>
+<tr><td class="highlight-cell">Piso 3</td><td style="text-align:center">5</td><td style="text-align:center">223</td><td style="text-align:center">33</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center" class="accent-cell">256</td></tr>
+<tr><td class="highlight-cell">Piso 4</td><td style="text-align:center">5</td><td style="text-align:center">223</td><td style="text-align:center">33</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center" class="accent-cell">256</td></tr>
+<tr><td class="highlight-cell">Piso 5</td><td style="text-align:center">5</td><td style="text-align:center">223</td><td style="text-align:center">33</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center" class="accent-cell">256</td></tr>
+<tr><td class="highlight-cell">Piso 6</td><td style="text-align:center">3</td><td style="text-align:center">223</td><td style="text-align:center">33</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center" class="accent-cell">256</td></tr>
+<tr><td class="highlight-cell">Terraza</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center">33</td><td style="text-align:center">0</td><td style="text-align:center">0</td><td style="text-align:center" class="accent-cell">33</td></tr>
+<tr style="background:rgba(174,186,125,0.1)"><td class="accent-cell">TOTAL</td><td style="text-align:center" class="accent-cell">23</td><td style="text-align:center" class="accent-cell">1115</td><td style="text-align:center" class="accent-cell">289</td><td style="text-align:center" class="accent-cell">672</td><td style="text-align:center" class="accent-cell">68</td><td style="text-align:center" class="accent-cell">2144</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- OBLIGACIONES EN ÁREA -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Obligaciones para Espacio público</div>
+<div class="info-row">
+<span class="info-row-label">Obligación cesión de suelo</span>
+<span class="info-row-value">33 m² (10%)</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Obligación cesión en sitio</span>
+<span class="info-row-value">33 m² (10%)</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Nota</span>
+<span class="info-row-value">Si la cesión mínima en sitio resulta menor a 400 m², se debe hacer el pago compensatorio.</span>
+</div>
+
+<!-- OBLIGACIÓN VIS -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Obligación VIS / VIP</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="info-row">
+<span class="info-row-label">Área VIS / VIP</span>
+<span class="info-row-value">28 m² para VIP</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Porcentaje</span>
+<span class="info-row-value">2.5% del área construida</span>
+</div>
+</div>
+
+<div class="submod-header" style="font-size:16px;margin-top:24px">Obligación para redes de servicios publicos</div>
+<div>
+<div class="info-row">
+<span class="info-row-label">Pago para redes de servicios publicos</span>
+<span class="info-row-value">Pago equivalente a los 33 m2 de espacio público exigido</span>
+</div>
+</div>
+
+<div class="info-row--dark" style="margin-top:12px">
+<span class="info-row-label">Total obligaciones urbanísticas</span>
+<span class="info-row-value">equivalente a 94 m²</span>
+</div>
+
+</div>
+</div>
+
+<!-- 5.3 ESQUEMAS DE OCUPACIÓN -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-layer-group"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">4.3 — Esquemas de ocupación por planta</div>
+<div class="section-header-sub">Seleccionar piso para ver el esquema de ocupación correspondiente</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+
+<!-- FLOOR SELECTOR -->
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px">
+<button onclick="showFloor('sotano')" class="floor-btn floor-btn--active" id="fb-sotano">Sótano</button>
+<button onclick="showFloor('semisotano')" class="floor-btn" id="fb-semisotano">Semisótano</button>
+<button onclick="showFloor('piso1')" class="floor-btn" id="fb-piso1">Piso 1</button>
+<button onclick="showFloor('piso2-5')" class="floor-btn" id="fb-piso2-5">Piso tipo 2 al 5</button>
+<button onclick="showFloor('piso6')" class="floor-btn" id="fb-piso6">Sexto Piso</button>
+<button onclick="showFloor('corte')" class="floor-btn" id="fb-corte">Corte</button>
+</div>
+
+<!-- FLOOR PANELS -->
+<div class="floor-panel active" id="floor-sotano">
+<div style="background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(121,116,78,0.12);margin-bottom:16px;padding:16px">
+<img src="images/Sotano.png" alt="Esquema de ocupación del sótano" style="width:100%;height:auto;display:block;border-radius:calc(var(--radius) - 6px)">
+</div>
+<div class="desc-panel"><p><strong>Sótano:</strong> Nivel destinado a parqueaderos vehiculares con 35 cupos (966 m²), incluyendo cupos para PMR (2%) y vehículos cero emisiones (2%). Acceso vehicular por la Transversal.</p></div>
+</div>
+
+<div class="floor-panel" id="floor-semisotano" style="display:none">
+<div style="background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(121,116,78,0.12);margin-bottom:16px;padding:16px">
+<img src="images/Semisotano.png" alt="Esquema de ocupación del semisótano" style="width:100%;height:auto;display:block;border-radius:calc(var(--radius) - 6px)">
+</div>
+<div class="desc-panel"><p><strong>Semisótano:</strong> Nivel intermedio con organización de parqueaderos y apoyo al funcionamiento general del proyecto, según el esquema arquitectónico suministrado.</p></div>
+</div>
+
+<div class="floor-panel" id="floor-piso1" style="display:none">
+<div style="background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(121,116,78,0.12);margin-bottom:16px;padding:16px">
+<img src="images/PrimerPiso.png" alt="Esquema de ocupación del primer piso" style="width:100%;height:auto;display:block;border-radius:calc(var(--radius) - 6px)">
+</div>
+<div class="desc-panel"><p><strong>Piso 1:</strong> Nivel de acceso con uso comercial en fachada activa (207 m²), zonas comunales y equipamiento (525 m²), puntos fijos y accesos (110 m²). Cumple condición de fachada activa del POT.</p></div>
+</div>
+
+<div class="floor-panel" id="floor-piso2-5" style="display:none">
+<div style="background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(121,116,78,0.12);margin-bottom:16px;padding:16px">
+<img src="images/pisoTipo2-5.png" alt="Esquema de ocupación del piso tipo 2 al 5" style="width:100%;height:auto;display:block;border-radius:calc(var(--radius) - 6px)">
+</div>
+<div class="desc-panel"><p><strong>Piso tipo 2 al 5:</strong> Planta tipo de vivienda correspondiente a los niveles 2 a 5, de acuerdo con el esquema arquitectónico suministrado para esta cabida.</p></div>
+</div>
+
+<div class="floor-panel" id="floor-piso6" style="display:none">
+<div style="background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(121,116,78,0.12);margin-bottom:16px;padding:16px">
+<img src="images/SextoPiso.png" alt="Esquema de ocupación del sexto piso" style="width:100%;height:auto;display:block;border-radius:calc(var(--radius) - 6px)">
+</div>
+<div class="desc-panel"><p><strong>Sexto Piso:</strong> Planta del nivel 6 con ajuste volumétrico y distribución propia, conforme al esquema arquitectónico incorporado.</p></div>
+</div>
+
+<div class="floor-panel" id="floor-corte" style="display:none">
+<div style="background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(121,116,78,0.12);margin-bottom:16px;padding:16px">
+<img src="images/Corte.png" alt="Corte del proyecto" style="width:100%;height:auto;display:block;border-radius:calc(var(--radius) - 6px)">
+</div>
+<div class="desc-panel"><p><strong>Corte:</strong> Vista de corte general del proyecto para lectura de alturas, niveles y relaciones volumétricas de la propuesta.</p></div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- ===================== MÓDULO 6: PREFACTIBILIDAD FINANCIERA ===================== -->
+<div class="panel" id="panel-5">
+
+<!-- 6.1 PARAMETRIZACIÓN DE VARIABLES -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-sliders-h"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">5.1 — Parametrización de variables</div>
+<div class="section-header-sub">Modifique los valores para recalcular la prefactibilidad en tiempo real</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+
+<div class="note-callout" style="margin-bottom:16px">
+<strong><i class="fas fa-info-circle" style="margin-right:4px"></i> Instrucciones:</strong> Ajuste las variables resaltadas en verde para ver el impacto en la prefactibilidad. Los valores se recalculan automáticamente. Los datos fijos provienen del cuadro de áreas del Módulo 5.
+</div>
+
+<!-- DATOS FIJOS DEL PROYECTO -->
+<div class="submod-header" style="font-size:16px">Datos fijos del proyecto</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px">
+<div class="info-row">
+<span class="info-row-label">Área de terreno</span>
+<span class="info-row-value">330 m²</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Área construida total</span>
+<span class="info-row-value">2.144 m²</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Área vendible vivienda</span>
+<span class="info-row-value">1.115 m²</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Unidades de vivienda</span>
+<span class="info-row-value">23</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">Área promedio por unidad</span>
+<span class="info-row-value" id="m6-area-prom">48,5 m²</span>
+</div>
+<div class="info-row">
+<span class="info-row-label">IC efectivo propuesto</span>
+<span class="info-row-value">3,4</span>
+</div>
+</div>
+
+<!-- VARIABLES EDITABLES -->
+<div class="submod-header" style="font-size:16px">Variables editables <span style="font-size:12px;font-family:var(--font-body);color:var(--lam-mid);font-weight:400">— modifique para recalcular</span></div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Precio de venta / m² vendible</label>
+<div style="display:flex;align-items:center;gap:6px">
+<span style="font-size:13px;color:var(--lam-gray)">$</span>
+<input type="text" id="fin-precio-venta" value="11.000.000" oninput="recalcFinanciero()" style="flex:1;border:none;border-bottom:2px solid var(--lam-accent);background:transparent;font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);padding:4px 0;outline:none;text-align:right"/>
+<span style="font-size:12px;color:var(--lam-gray)">/m²</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">Rango competencia: $10.0M — $12.4M</div>
+</div>
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Costo de construcción / m²</label>
+<div style="display:flex;align-items:center;gap:6px">
+<span style="font-size:13px;color:var(--lam-gray)">$</span>
+<input type="text" id="fin-costo-const" value="3.000.000" oninput="recalcFinanciero()" style="flex:1;border:none;border-bottom:2px solid var(--lam-accent);background:transparent;font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);padding:4px 0;outline:none;text-align:right"/>
+<span style="font-size:12px;color:var(--lam-gray)">/m²</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">Sobre área construida total (2.144 m²)</div>
+</div>
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Valor de referencia comercial del predio</label>
+<div style="display:flex;align-items:center;gap:6px">
+<span style="font-size:13px;color:var(--lam-gray)">$</span>
+<input type="text" id="fin-valor-ref-predio" value="3.300.000" oninput="recalcFinanciero()" style="flex:1;border:none;border-bottom:2px solid var(--lam-accent);background:transparent;font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);padding:4px 0;outline:none;text-align:right"/>
+<span style="font-size:12px;color:var(--lam-gray)">/m²</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">Valor comercial de referencia según Mapas Bogotá</div>
+</div>
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Impuestos seguros y garantias</label>
+<div style="display:flex;align-items:center;gap:6px">
+<input type="range" id="fin-pct-indirectos" min="0" max="25" step="0.5" value="3.5" oninput="recalcFinanciero()" style="flex:1;accent-color:var(--lam-accent)"/>
+<span id="fin-pct-indirectos-val" style="font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);min-width:50px;text-align:right">3.5%</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">% sobre ventas totales</div>
+</div>
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Incidencia del predio</label>
+<div style="display:flex;align-items:center;gap:6px">
+<input type="range" id="fin-pct-predio" min="5" max="30" value="12" oninput="recalcFinanciero()" style="flex:1;accent-color:var(--lam-accent)"/>
+<span id="fin-pct-predio-val" style="font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);min-width:50px;text-align:right">12%</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">% del predio sobre ventas totales</div>
+</div>
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Honorarios propios</label>
+<div style="display:flex;align-items:center;gap:6px">
+<input type="range" id="fin-pct-honorarios" min="0" max="20" step="0.5" value="9" oninput="recalcFinanciero()" style="flex:1;accent-color:var(--lam-accent)"/>
+<span id="fin-pct-honorarios-val" style="font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);min-width:50px;text-align:right">9%</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">% sobre ventas totales</div>
+</div>
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Honorarios diseño terceros</label>
+<div style="display:flex;align-items:center;gap:6px">
+<input type="range" id="fin-pct-diseno" min="0" max="20" step="0.5" value="2" oninput="recalcFinanciero()" style="flex:1;accent-color:var(--lam-accent)"/>
+<span id="fin-pct-diseno-val" style="font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);min-width:50px;text-align:right">2%</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">% sobre ventas totales</div>
+</div>
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Legales y otros indirectos</label>
+<div style="display:flex;align-items:center;gap:6px">
+<input type="range" id="fin-pct-legales" min="0" max="10" step="0.5" value="1" oninput="recalcFinanciero()" style="flex:1;accent-color:var(--lam-accent)"/>
+<span id="fin-pct-legales-val" style="font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);min-width:50px;text-align:right">1%</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">% sobre ventas totales</div>
+</div>
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Costos financieros</label>
+<div style="display:flex;align-items:center;gap:6px">
+<input type="range" id="fin-pct-financieros" min="0" max="15" step="0.5" value="4.5" oninput="recalcFinanciero()" style="flex:1;accent-color:var(--lam-accent)"/>
+<span id="fin-pct-financieros-val" style="font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);min-width:50px;text-align:right">4.5%</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">% sobre ventas totales</div>
+</div>
+
+<div style="background:rgba(174,186,125,0.08);border:1.5px solid var(--lam-accent);border-radius:var(--radius-sm);padding:14px 16px">
+<label style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--lam-gray);font-weight:600;margin-bottom:6px">Publicidad y ventas</label>
+<div style="display:flex;align-items:center;gap:6px">
+<input type="range" id="fin-pct-publicidad" min="1" max="10" value="1" oninput="recalcFinanciero()" style="flex:1;accent-color:var(--lam-accent)"/>
+<span id="fin-pct-publicidad-val" style="font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-dark);min-width:50px;text-align:right">1%</span>
+</div>
+<div style="font-size:11px;color:var(--lam-gray);margin-top:4px">% sobre ventas totales</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- 6.2 ESTADO DE RESULTADOS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">5.2 — Estado de resultados</div>
+<div class="section-header-sub">Estructura de costos e ingresos con recálculo automático</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+
+<!-- INGRESOS -->
+<div class="submod-header" style="font-size:16px">Ingresos por ventas</div>
+<table class="data-table" id="tbl-ingresos">
+<colgroup>
+<col style="width:38%">
+<col style="width:24%">
+<col style="width:14%">
+<col style="width:24%">
+</colgroup>
+<thead>
+<tr><th>Concepto</th><th style="text-align:right">Total (COP)</th><th style="text-align:center">% / Ventas</th><th style="text-align:center">Detalle</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="highlight-cell">Venta vivienda</td>
+<td style="text-align:right;font-weight:700" id="er-venta-viv">$12.265.000.000</td>
+<td style="text-align:center" id="er-pct-viv">100,0%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)">1.115 m² × <span id="er-pvm2-viv">$11.000.000</span>/m²</td>
+</tr>
+<tr style="background:rgba(174,186,125,0.1)">
+<td class="accent-cell">TOTAL INGRESOS</td>
+<td style="text-align:right" class="accent-cell" id="er-total-ventas">$12.265.000.000</td>
+<td style="text-align:center" class="accent-cell">100%</td>
+<td class="accent-cell"></td>
+</tr>
+</tbody>
+</table>
+
+<!-- COSTOS -->
+<div class="submod-header" style="font-size:16px;margin-top:24px">Estructura de costos</div>
+<table class="data-table" id="tbl-costos">
+<colgroup>
+<col style="width:38%">
+<col style="width:24%">
+<col style="width:14%">
+<col style="width:24%">
+</colgroup>
+<thead>
+<tr><th>Concepto</th><th style="text-align:right">Total (COP)</th><th style="text-align:center">% / Ventas</th><th style="text-align:center">Detalle</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="highlight-cell"><i class="fas fa-hard-hat" style="color:var(--lam-accent);margin-right:6px"></i> Costos directos de construcción</td>
+<td style="text-align:right;font-weight:600" id="er-costo-directo">$6.432.000.000</td>
+<td style="text-align:center" id="er-pct-directo">52,4%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-directo-det">2.144 m² × $3.000.000</td>
+</tr>
+<tr>
+<td class="highlight-cell"><i class="fas fa-drafting-compass" style="color:var(--lam-accent);margin-right:6px"></i> Honorarios diseño terceros</td>
+<td style="text-align:right;font-weight:600" id="er-costo-diseno">$245.300.000</td>
+<td style="text-align:center" id="er-pct-diseno">2,0%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-diseno-det">2% sobre ventas</td>
+</tr>
+<tr>
+<td class="highlight-cell"><i class="fas fa-user-tie" style="color:var(--lam-accent);margin-right:6px"></i> Honorarios propios</td>
+<td style="text-align:right;font-weight:600" id="er-costo-honor">$1.103.850.000</td>
+<td style="text-align:center" id="er-pct-honor">9,0%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-honor-det">9% sobre ventas</td>
+</tr>
+<tr>
+<td class="highlight-cell"><i class="fas fa-shield-alt" style="color:var(--lam-accent);margin-right:6px"></i> Impuestos seguros y garantias</td>
+<td style="text-align:right;font-weight:600" id="er-costo-indirecto">$225.120.000</td>
+<td style="text-align:center" id="er-pct-indirecto">1,8%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-indirecto-det">3,5% sobre ventas</td>
+</tr>
+<tr>
+<td class="highlight-cell"><i class="fas fa-scale-balanced" style="color:var(--lam-accent);margin-right:6px"></i> Legales y otros indirectos</td>
+<td style="text-align:right;font-weight:600" id="er-costo-legales">$122.650.000</td>
+<td style="text-align:center" id="er-pct-legales">1,0%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-legales-det">1% sobre ventas</td>
+</tr>
+<tr>
+<td class="highlight-cell"><i class="fas fa-bullhorn" style="color:var(--lam-accent);margin-right:6px"></i> Publicidad y ventas</td>
+<td style="text-align:right;font-weight:600" id="er-costo-pub">$122.650.000</td>
+<td style="text-align:center" id="er-pct-pub">1,0%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-pub-det">1% sobre ventas</td>
+</tr>
+<tr>
+<td class="highlight-cell"><i class="fas fa-landmark" style="color:var(--lam-accent);margin-right:6px"></i> Costos financieros</td>
+<td style="text-align:right;font-weight:600" id="er-costo-financieros">$551.925.000</td>
+<td style="text-align:center" id="er-pct-financieros">4,5%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-financieros-det">4,5% sobre ventas</td>
+</tr>
+<tr style="background:rgba(174,186,125,0.1)">
+<td class="accent-cell">TOTAL COSTOS</td>
+<td style="text-align:right" class="accent-cell" id="er-total-costos">$10.353.346.600</td>
+<td style="text-align:center" class="accent-cell" id="er-pct-total-costos">84,4%</td>
+<td class="accent-cell"></td>
+</tr>
+</tbody>
+</table>
+
+<table class="data-table" id="tbl-costos-complementarios" style="margin-top:12px">
+<colgroup>
+<col style="width:38%">
+<col style="width:24%">
+<col style="width:14%">
+<col style="width:24%">
+</colgroup>
+<thead>
+<tr><th>Concepto</th><th style="text-align:right">Total (COP)</th><th style="text-align:center">% / Ventas</th><th style="text-align:center">Detalle</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="highlight-cell"><i class="fas fa-map-marker-alt" style="color:var(--lam-accent);margin-right:6px"></i> Terreno (predio)</td>
+<td style="text-align:right;font-weight:600" id="er-costo-terreno">$1.471.800.000</td>
+<td style="text-align:center" id="er-pct-terreno">12,0%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-terreno-m2">$4.054.545/m² terreno</td>
+</tr>
+<tr id="er-oblig-row" onclick="toggleObligacionesDetalle()" style="cursor:pointer">
+<td class="highlight-cell"><i class="fas fa-balance-scale" style="color:var(--lam-accent);margin-right:6px"></i> Obligaciones urbanísticas <i id="er-oblig-toggle-icon" class="fas fa-chevron-down" style="margin-left:8px;font-size:11px;color:var(--lam-gray);transition:transform 0.2s ease"></i></td>
+<td style="text-align:right;font-weight:600" id="er-costo-oblig">$78.051.600</td>
+<td style="text-align:center" id="er-pct-oblig">0,6%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-oblig-det">Suma de espacio público + VIS/VIP + servicios públicos</td>
+</tr>
+<tr data-oblig-detalle="true" style="background:rgba(174,186,125,0.04)">
+<td style="padding-left:34px;font-size:12px;color:var(--lam-gray)">Espacio público</td>
+<td style="text-align:right;font-size:12px;color:var(--lam-gray)" id="er-costo-oblig-espacio">$54.450.000</td>
+<td style="text-align:center;font-size:12px;color:var(--lam-gray)" id="er-pct-oblig-espacio">0,4%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-oblig-espacio-det">33 × Vref × 0,50</td>
+</tr>
+<tr data-oblig-detalle="true" style="background:rgba(174,186,125,0.04)">
+<td style="padding-left:34px;font-size:12px;color:var(--lam-gray)">VIS/VIP</td>
+<td style="text-align:right;font-size:12px;color:var(--lam-gray)" id="er-costo-oblig-vis">$16.632.000</td>
+<td style="text-align:center;font-size:12px;color:var(--lam-gray)" id="er-pct-oblig-vis">0,1%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-oblig-vis-det">0,18 × 28 × Vref</td>
+</tr>
+<tr data-oblig-detalle="true" style="background:rgba(174,186,125,0.04)">
+<td style="padding-left:34px;font-size:12px;color:var(--lam-gray)">Servicios públicos</td>
+<td style="text-align:right;font-size:12px;color:var(--lam-gray)" id="er-costo-oblig-serv">$6.969.600</td>
+<td style="text-align:center;font-size:12px;color:var(--lam-gray)" id="er-pct-oblig-serv">0,1%</td>
+<td style="text-align:center;font-size:11px;color:var(--lam-gray)" id="er-oblig-serv-det">33 × Vref × 0,064</td>
+</tr>
+<tr style="background:rgba(174,186,125,0.1)">
+<td class="accent-cell">TOTAL LOTE</td>
+<td style="text-align:right" class="accent-cell" id="er-total-lote">$1.549.851.600</td>
+<td style="text-align:center" class="accent-cell" id="er-pct-total-lote">12,6%</td>
+<td class="accent-cell"></td>
+</tr>
+</tbody>
+</table>
+
+<!-- RESULTADO -->
+<div style="margin-top:20px;background:var(--lam-card);border-radius:var(--radius);padding:22px;color:var(--lam-offwhite);position:relative;overflow:hidden">
+<div style="position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,253,243,0.04)"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;position:relative;z-index:1">
+<div style="text-align:center">
+<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,253,243,0.5);margin-bottom:6px">Utilidad antes de impuestos</div>
+<div style="font-family:var(--font-title);font-size:28px;font-weight:700;color:var(--lam-accent)" id="er-utilidad">$1.911.653.400</div>
+</div>
+<div style="text-align:center">
+<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,253,243,0.5);margin-bottom:6px">Margen sobre ventas</div>
+<div style="font-family:var(--font-title);font-size:28px;font-weight:700;color:#FFFDF3" id="er-margen">15,6%</div>
+</div>
+<div style="text-align:center">
+<div style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,253,243,0.5);margin-bottom:6px">Precio promedio / unidad</div>
+<div style="font-family:var(--font-title);font-size:28px;font-weight:700;color:#FFFDF3" id="er-precio-und">$533M</div>
+</div>
+</div>
+</div>
+
+<!-- GRÁFICA DISTRIBUCIÓN -->
+<div class="chart-box" style="margin-top:20px">
+<div class="chart-box-title">Distribución de costos vs. utilidad</div>
+<div class="chart-box-sub">Porcentaje sobre ventas totales</div>
+<div class="chart-wrap"><canvas id="chartCostos"></canvas></div>
+</div>
+
+<div class="note-callout" style="margin-top:16px">
+<strong>Nota:</strong> Los valores presentados corresponden a una estimación preliminar sin proyecciónes, con fines de evaluación inicial de viabilidad. No incluyen IVA, indexaciones, ni impuestos de renta. Las obligaciones urbanísticas se estiman con el valor de referencia comercial del predio tomado de mapas bogotá. Se recomienda validar con presupuesto detallado de obra y modelo financiero proyectado y estudio tributario.
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- ===================== MÓDULO 7: CONCLUSIONES ===================== -->
+<div class="panel" id="panel-6">
+
+<!-- SCORECARD DE VIABILIDAD -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-clipboard-check"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">6.1 — Scorecard de viabilidad</div>
+<div class="section-header-sub">Evaluación semáforo por cada dimensión del diagnóstico</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:16px">
+
+<!-- NORMATIVO -->
+<div style="background:#fff;border-radius:var(--radius);border:1px solid rgba(121,116,78,0.1);padding:20px;position:relative;overflow:hidden">
+<div style="position:absolute;top:0;left:0;width:5px;height:100%;background:#FFC107;border-radius:4px 0 0 4px"></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+<div style="width:32px;height:32px;border-radius:50%;background:#FFC107;display:flex;align-items:center;justify-content:center"><i class="fas fa-exclamation" style="color:#fff;font-size:13px"></i></div>
+<div>
+<div style="font-family:var(--font-title);font-size:17px;font-weight:600;color:var(--lam-dark)">Norma urbana</div>
+<div style="font-size:11px;color:#C49000;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Requiere atención</div>
+</div>
+</div>
+<p style="font-size:12px;line-height:1.6;color:var(--lam-gray)">Tratamiento de consolidación + AAP generadora de soportes urbanos, 5 pisos más uno múltiple adicional, sin restricciones de índices. Sin restricciones patrimoniales ni actuaciones estratégicas. En principio sin ninguna exigencia de aislamiento lateral al estar en tipología continua, sin embargo esta condición está pendiente de validación a través de concepto formal de norma urbana emitido por la curaduría urbana.</p>
+</div>
+
+<!-- MERCADO -->
+<div style="background:#fff;border-radius:var(--radius);border:1px solid rgba(121,116,78,0.1);padding:20px;position:relative;overflow:hidden">
+<div style="position:absolute;top:0;left:0;width:5px;height:100%;background:#4CAF50;border-radius:4px 0 0 4px"></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+<div style="width:32px;height:32px;border-radius:50%;background:#4CAF50;display:flex;align-items:center;justify-content:center"><i class="fas fa-check" style="color:#fff;font-size:13px"></i></div>
+<div>
+<div style="font-family:var(--font-title);font-size:17px;font-weight:600;color:var(--lam-dark)">Estudio de mercado</div>
+<div style="font-size:11px;color:#4CAF50;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Favorable</div>
+</div>
+</div>
+<p style="font-size:12px;line-height:1.6;color:var(--lam-gray)">Demanda existente de apartamentos áreas medias en la zona. Competencia fuerte de proyectos masivos que absorben la demanda validada con precios entre $10M — $12.4M/m². Competir con programas eficientes y cuotas iniciales cómodas. Tendencia de hogares pequeños y medianos que respaldan el producto propuesto.</p>
+</div>
+
+<!-- ARQUITECTÓNICO -->
+<div style="background:#fff;border-radius:var(--radius);border:1px solid rgba(121,116,78,0.1);padding:20px;position:relative;overflow:hidden">
+<div style="position:absolute;top:0;left:0;width:5px;height:100%;background:#4CAF50;border-radius:4px 0 0 4px"></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+<div style="width:32px;height:32px;border-radius:50%;background:#4CAF50;display:flex;align-items:center;justify-content:center"><i class="fas fa-check" style="color:#fff;font-size:13px"></i></div>
+<div>
+<div style="font-family:var(--font-title);font-size:17px;font-weight:600;color:var(--lam-dark)">Cabida arquitectónica</div>
+<div style="font-size:11px;color:#4CAF50;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Favorable</div>
+</div>
+</div>
+<p style="font-size:12px;line-height:1.6;color:var(--lam-gray)">23 unidades en 6 pisos con ICe de 3,4. Esquinero con triple fachada que permite mejor distribución en los productos. Centralización del punto fijo optimizando del % de incidencia del mismo en el resultado.</p>
+</div>
+
+<!-- FINANCIERO -->
+<div style="background:#fff;border-radius:var(--radius);border:1px solid rgba(121,116,78,0.1);padding:20px;position:relative;overflow:hidden">
+<div style="position:absolute;top:0;left:0;width:5px;height:100%;background:#4CAF50;border-radius:4px 0 0 4px"></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+<div style="width:32px;height:32px;border-radius:50%;background:#4CAF50;display:flex;align-items:center;justify-content:center"><i class="fas fa-check" style="color:#fff;font-size:13px"></i></div>
+<div>
+<div style="font-family:var(--font-title);font-size:17px;font-weight:600;color:var(--lam-dark)">Prefactibilidad financiera</div>
+<div style="font-size:11px;color:#4CAF50;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Favorable</div>
+</div>
+</div>
+<p style="font-size:12px;line-height:1.6;color:var(--lam-gray)">Margen estimado superior al 15% sobre ventas con precio conservador de $11M/m². Sensibilidad al precio de venta y costo de construcción dentro de rangos manejables del mercado.</p>
+</div>
+
+</div>
+
+<!-- RESUMEN VISUAL -->
+<div style="background:var(--lam-card);border-radius:var(--radius);padding:18px 22px;color:var(--lam-offwhite);display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="font-family:var(--font-title);font-size:18px;font-weight:600;color:#FFFDF3;white-space:nowrap">Viabilidad general:</div>
+<div style="display:flex;gap:8px;align-items:center">
+<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#4CAF50"></span>
+<span style="font-size:12px;color:rgba(255,253,243,0.7)">3 favorables</span>
+</div>
+<div style="display:flex;gap:8px;align-items:center">
+<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#FFC107"></span>
+<span style="font-size:12px;color:rgba(255,253,243,0.7)">1 requiere atención</span>
+</div>
+<div style="display:flex;gap:8px;align-items:center">
+<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#f44336"></span>
+<span style="font-size:12px;color:rgba(255,253,243,0.7)">0 críticos</span>
+</div>
+<div style="margin-left:auto;font-family:var(--font-title);font-size:22px;font-weight:700;color:var(--lam-accent)">PROYECTO VIABLE</div>
+</div>
+
+</div>
+</div>
+
+<!-- 7.2 RECOMENDACIONES ESTRATÉGICAS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-lightbulb"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">6.2 — Recomendaciones estratégicas</div>
+<div class="section-header-sub">Acciones clave para optimizar el desarrollo del proyecto</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+
+<div class="vol-item" style="border-left:3px solid var(--lam-accent)">
+<div class="vol-item-title"><i class="fas fa-building" style="color:var(--lam-accent);margin-right:6px"></i> Optimización del producto arquitectónico</div>
+<div class="vol-item-desc">Evaluar la incorporación de unidades doble altura tipo mezanine de menores áreas en planta pero optimización en volumen, para capturar el segmento de parejas jóvenes y profesionales de menor capacidad de endeudamiento, diversificando el mix de producto más allá de los apartaestudios.</div>
+</div>
+
+<div class="vol-item" style="border-left:3px solid var(--lam-accent)">
+<div class="vol-item-title"><i class="fas fa-leaf" style="color:var(--lam-accent);margin-right:6px"></i> Certificación ambiental como diferenciador</div>
+<div class="vol-item-desc">Solo 2 de 6 proyectos competencia (los que más venden) cuenta con certificación ambiental. Se recomienda evaluar la certificación EDGE como elemento diferenciador comercial y potencial acceso a beneficios tributarios y financieros (tasas preferenciales de crédito constructor y compradores).</div>
+</div>
+
+<div class="vol-item" style="border-left:3px solid var(--lam-mid)">
+<div class="vol-item-title"><i class="fas fa-chart-line" style="color:var(--lam-mid);margin-right:6px"></i> Sensibilidad financiera y punto de equilibrio</div>
+<div class="vol-item-desc">El proyecto mantiene margen +15% incluso con precio de venta de $11M/m², lo que otorga un colchón de seguridad. Sin embargo, un incremento del costo de construcción por encima de $3.000.000/m² con las presiones actuales del sector puede comprimir significativamente la utilidad. Se recomienda asegurar presupuesto detallado de obra y negociar contratos a precio fijo.</div>
+</div>
+
+</div>
+</div>
+
+<!-- 7.3 PRÓXIMOS PASOS -->
+<div class="section-card">
+<div class="section-header" onclick="toggleSection(this)">
+<div class="section-icon"><i class="fas fa-route"></i></div>
+<div class="section-header-text">
+<div class="section-header-title">6.3 — Próximos pasos</div>
+<div class="section-header-sub">Hoja de ruta recomendada para avanzar con el proyecto</div>
+</div>
+<i class="fas fa-chevron-down section-arrow"></i>
+</div>
+<div class="section-body">
+
+<div style="position:relative;padding-left:36px">
+<!-- Timeline line -->
+<div style="position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--lam-accent),var(--lam-mid),var(--lam-gray))"></div>
+
+<!-- Step 1 -->
+<div style="margin-bottom:20px;position:relative">
+<div style="position:absolute;left:-30px;width:24px;height:24px;border-radius:50%;background:var(--lam-accent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--lam-dark)">1</div>
+<div style="background:#fff;border-radius:var(--radius-sm);border:1px solid rgba(121,116,78,0.1);padding:14px 16px">
+<div style="font-size:13px;font-weight:600;color:var(--lam-dark);margin-bottom:4px">Aseguramiento de norma urbana</div>
+<div style="font-size:12px;color:var(--lam-gray);line-height:1.6">Esperar el recibimiento del concepto de norma emitido por la curaduría urbana como condicionante para la firma de promesa de compraventa.</div>
+</div>
+</div>
+
+<!-- Step 2 -->
+<div style="margin-bottom:20px;position:relative">
+<div style="position:absolute;left:-30px;width:24px;height:24px;border-radius:50%;background:var(--lam-accent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--lam-dark)">2</div>
+<div style="background:#fff;border-radius:var(--radius-sm);border:1px solid rgba(121,116,78,0.1);padding:14px 16px">
+<div style="font-size:13px;font-weight:600;color:var(--lam-dark);margin-bottom:4px">Due diligence, negociación y aseguramiento de predios</div>
+<div style="font-size:12px;color:var(--lam-gray);line-height:1.6">Contratar abogado inmobiliario para estudio de títulos completo y acompañar la negociación de los predios. Definir estructura de pago y condiciones de compraventa atadas a hitos como el concepto de norma y recepción de observaciones del permiso forestal.</div>
+</div>
+</div>
+
+<!-- Step 3 -->
+<div style="margin-bottom:20px;position:relative">
+<div style="position:absolute;left:-30px;width:24px;height:24px;border-radius:50%;background:var(--lam-mid);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">3</div>
+<div style="background:#fff;border-radius:var(--radius-sm);border:1px solid rgba(121,116,78,0.1);padding:14px 16px">
+<div style="font-size:13px;font-weight:600;color:var(--lam-dark);margin-bottom:4px">Estudios tecnicos detallados y Modelo financiero</div>
+<div style="font-size:12px;color:var(--lam-gray);line-height:1.6">Desarrollo de anteproyecto arquitectónico y predim estructural, con base en la cabida aprobada. Presupuesto de obra detallado y cronograma de ejecución. Modelo financiero proyectado para viabilidad definitiva.</div>
+</div>
+</div>
+
+<!-- Step 4 -->
+<div style="margin-bottom:20px;position:relative">
+<div style="position:absolute;left:-30px;width:24px;height:24px;border-radius:50%;background:var(--lam-mid);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">4</div>
+<div style="background:#fff;border-radius:var(--radius-sm);border:1px solid rgba(121,116,78,0.1);padding:14px 16px">
+<div style="font-size:13px;font-weight:600;color:var(--lam-dark);margin-bottom:4px">Estructuración fiduciaria y financiera</div>
+<div style="font-size:12px;color:var(--lam-gray);line-height:1.6">Obtención de fiducia de parqueo (si aplica), fiducia de preventas y administración y pagos. Radicación de documentos para viabilidad de crédito constructor.</div>
+</div>
+</div>
+
+<!-- Step 5 -->
+<div style="margin-bottom:20px;position:relative">
+<div style="position:absolute;left:-30px;width:24px;height:24px;border-radius:50%;background:var(--lam-gray);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">5</div>
+<div style="background:#fff;border-radius:var(--radius-sm);border:1px solid rgba(121,116,78,0.1);padding:14px 16px">
+<div style="font-size:13px;font-weight:600;color:var(--lam-dark);margin-bottom:4px">Estructuración comercial y lanzamiento de preventas</div>
+<div style="font-size:12px;color:var(--lam-gray);line-height:1.6">Diseño de estrategia comercial, sala de ventas, material digital. Inicio de preventas con punto de equilibrio definido (mínimo 70% de unidades).</div>
+</div>
+</div>
+
+<!-- Step 6 -->
+<div style="position:relative">
+<div style="position:absolute;left:-30px;width:24px;height:24px;border-radius:50%;background:var(--lam-gray);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff">6</div>
+<div style="background:#fff;border-radius:var(--radius-sm);border:1px solid rgba(121,116,78,0.1);padding:14px 16px">
+<div style="font-size:13px;font-weight:600;color:var(--lam-dark);margin-bottom:4px">Solicitud de licencia de construcción</div>
+<div style="font-size:12px;color:var(--lam-gray);line-height:1.6">Realizacion de estudios técnicos adicionales (estructurales y suelos) y radicación ante curaduría urbana con documentación normativa completa.</div>
+</div>
+</div>
+
+</div>
+
+<!-- CIERRE -->
+<div class="norm-box" style="margin-top:24px">
+<div class="norm-box-title">Conclusión</div>
+<div class="norm-box-text">El proyecto presenta condiciones favorables en tres de las cuatro dimensiones evaluadas y una condición puntual que requiere validación normativa formal en la norma urbana. La combinación de soporte urbano, demanda comprobada del mercado, producto arquitectónico optimizado y márgenes financieros sólidos respalda la viabilidad del desarrollo. LAM Ecosistemas Inmobiliarios recomienda <strong>avanzar con el proyecto</strong> sujeto a la confirmación de la condición de aislamiento lateral mediante concepto formal de la curaduría urbana. Se recomienda complementar este diagnóstico con un estudio jurídico independiente de los predios como paso previo a la negociación.</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+</main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+<script src="js/init.js"></script>
+</body>
+</html>
