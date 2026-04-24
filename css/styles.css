@@ -56,6 +56,7 @@ h1,h2,h3,.metric-value,.stat-num{font-family:var(--font-title)}
 .btn-primary:hover{background:var(--lam-mid);box-shadow:0 4px 16px rgba(174,186,125,0.4)}
 .btn-outline{background:transparent;border:1.5px solid rgba(121,116,78,0.25);color:var(--lam-gray)}
 .btn-outline:hover{border-color:var(--lam-mid);color:var(--lam-dark)}
+.btn:disabled{opacity:0.45;cursor:not-allowed;pointer-events:none}
 
 /* METRIC CARDS */
 .metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
